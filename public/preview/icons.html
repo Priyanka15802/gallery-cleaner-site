@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Choose the app icon</title>
+    <style>
+      @font-face {
+        font-family: "Anek";
+        src: url("icons/anek-preview.woff2") format("woff2");
+        font-weight: 400 800;
+      }
+      :root { color-scheme: light dark; --bg: #f4f8f9; --card: #fff; --text: #10262e; --soft: #4a626b; --line: #d0dce0; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0c171b; --card: #14242a; --text: #e8f1f4; --soft: #a9bdc5; --line: #2c434c; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.5 Anek, system-ui, sans-serif; }
+      main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+      h1 { font-size: 34px; line-height: 1.15; font-weight: 700; margin: 0; }
+      h2 { font-size: 24px; line-height: 1.25; font-weight: 700; margin: 0; }
+      p { margin: 0; }
+      [lang="hi"] { color: var(--soft); }
+      header p { margin-top: 8px; max-width: 60ch; }
+      .ideas { display: grid; gap: 16px; margin: 28px 0 40px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      article { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
+      article h2 { margin-top: 18px; }
+      article p { margin-top: 6px; }
+      .big { display: block; width: 100%; max-width: 240px; margin: 0 auto; border-radius: 23%; }
+      .shapes { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 16px; }
+      .squircle { border-radius: 23%; }
+      .round { border-radius: 50%; }
+      .homes { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .home { border-radius: 24px; padding: 22px 8px; display: grid; gap: 22px; border: 1px solid var(--line); }
+      .home.day { background: #dfe9ec; color: #10262e; }
+      .home.night { background: #16222b; color: #e8f1f4; }
+      .row { display: flex; justify-content: space-evenly; }
+      .row span { display: grid; justify-items: center; gap: 4px; font-size: 13px; line-height: 1.2; width: 64px; }
+      .row img, .row svg { width: 48px; height: 48px; border-radius: 50%; display: block; }
+      .note { margin-top: 12px; font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Three ideas for the app icon</h1>
+        <p>Pick 1, 2 or 3 and say so in the project chat.</p>
+        <p lang="hi">ऐप आइकन के तीन सुझाव। 1, 2 या 3 चुनिए और प्रोजेक्ट चैट में बता दीजिए।</p>
+      </header>
+
+      <section class="ideas">
+        <article>
+          <img class="big" src="icons/1-letter.svg" alt="White letter शु on deep pink" />
+          <div class="shapes">
+            <img class="squircle" src="icons/1-letter.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/1-letter.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/1-letter.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>1. The letter शु</h2>
+          <p>The first letter of the name, drawn with one thick, round line.</p>
+          <p lang="hi">नाम का पहला अक्षर, एक मोटी और गोल रेखा में।</p>
+        </article>
+        <article>
+          <img class="big" src="icons/2-stack.svg" alt="A clear photo in front of two fading ones, on deep blue" />
+          <div class="shapes">
+            <img class="squircle" src="icons/2-stack.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/2-stack.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/2-stack.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>2. The fading stack</h2>
+          <p>The extra images fade away behind the one photo you keep.</p>
+          <p lang="hi">बाकी तस्वीरें पीछे धुंधली होती हैं, आपकी फ़ोटो सामने रहती है।</p>
+        </article>
+        <article>
+          <img class="big" src="icons/3-swipe.svg" alt="A dusty photo with one clean swipe across it, on yellow" />
+          <div class="shapes">
+            <img class="squircle" src="icons/3-swipe.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/3-swipe.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/3-swipe.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>3. One clean swipe</h2>
+          <p>A dusty photo, wiped once. The real picture shows through.</p>
+          <p lang="hi">धूल भरी फ़ोटो पर एक बार हाथ फेरा, और असली तस्वीर दिखने लगी।</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>At real size, on a home screen</h2>
+        <p lang="hi">होम स्क्रीन पर, असली आकार में</p>
+        <div class="homes">
+          <div class="home day">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/1-letter.svg" alt="" />Idea 1</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/2-stack.svg" alt="" />Idea 2</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/3-swipe.svg" alt="" />Idea 3</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+          <div class="home night">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/1-letter.svg" alt="" />Idea 1</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/2-stack.svg" alt="" />Idea 2</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/3-swipe.svg" alt="" />Idea 3</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+        </div>
+        <p class="note">Each icon is 48 pixels wide. The green and white neighbours are simple stand-ins for WhatsApp and Gmail, not their real icons.</p>
+        <p class="note" lang="hi">हर आइकन 48 पिक्सेल का है। हरा और सफ़ेद आइकन WhatsApp और Gmail की जगह दिखाने के लिए हैं, उनके असली आइकन नहीं।</p>
+      </section>
+    </main>
+  </body>
+</html>
