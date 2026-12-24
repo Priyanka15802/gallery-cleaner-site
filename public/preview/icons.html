@@ -27,6 +27,7 @@
       article { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
       article h2 { margin-top: 18px; }
       article p { margin-top: 6px; }
+      .ideas.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
       .big { display: block; width: 100%; max-width: 240px; margin: 0 auto; border-radius: 23%; }
       .shapes { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 16px; }
       .squircle { border-radius: 23%; }
@@ -44,11 +45,83 @@
   <body>
     <main>
       <header>
-        <h1>Six new ideas for the app icon</h1>
-        <p>Tell us the number you like, or what you would change. The first three ideas are further down.</p>
-        <p lang="hi">ऐप आइकन के छह नए सुझाव। जो पसंद आए उसका नंबर बताइए, या बताइए कि क्या बदलें। पहले तीन सुझाव नीचे हैं।</p>
+        <h1>Four marks from everyday life</h1>
+        <p>Tell us the number you like, or what you would change. The earlier nine ideas are further down.</p>
+        <p lang="hi">रोज़मर्रा की ज़िंदगी से चार निशान। जो पसंद आए उसका नंबर बताइए, या बताइए कि क्या बदलें। पहले के नौ सुझाव नीचे हैं।</p>
       </header>
 
+      <section class="ideas four">
+        <article>
+          <img class="big" src="icons/10-washing-line.svg" alt="The washing line" />
+          <div class="shapes">
+            <img class="squircle" src="icons/10-washing-line.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/10-washing-line.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/10-washing-line.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>10. The washing line</h2>
+          <p>Every home has one. Wash, hang in the sun, keep what you love. One happy photo, clean and safe on the line.</p>
+          <p lang="hi">हर घर में एक होती है। धोया, धूप में टाँगा, और जो प्यारा है उसे सँभाल लिया। एक ख़ुश फ़ोटो, साफ़ और सुरक्षित।</p>
+        </article>
+        <article>
+          <img class="big" src="icons/11-swan.svg" alt="The swan" />
+          <div class="shapes">
+            <img class="squircle" src="icons/11-swan.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/11-swan.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/11-swan.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>11. The swan</h2>
+          <p>In the old Indian saying, the swan can tell milk from water. It knows what to keep. It is also the letter S.</p>
+          <p lang="hi">कहावत है कि हंस दूध और पानी को अलग पहचान लेता है। उसे पता है क्या रखना है। यह अंग्रेज़ी का S भी है।</p>
+        </article>
+        <article>
+          <img class="big" src="icons/12-strainer.svg" alt="The tea strainer" />
+          <div class="shapes">
+            <img class="squircle" src="icons/12-strainer.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/12-strainer.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/12-strainer.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>12. The tea strainer</h2>
+          <p>Mornings start with chai and a good-morning message. The strainer holds back the rest and lets the good part through.</p>
+          <p lang="hi">सुबह चाय और सुप्रभात के संदेश से शुरू होती है। छन्नी बाकी सब रोक लेती है और अच्छी चीज़ आगे जाने देती है।</p>
+        </article>
+        <article>
+          <img class="big" src="icons/13-hanging-letter.svg" alt="The hanging letter" />
+          <div class="shapes">
+            <img class="squircle" src="icons/13-hanging-letter.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/13-hanging-letter.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/13-hanging-letter.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>13. The hanging letter</h2>
+          <p>Hindi letters hang from a line, just like washing. So we pegged ours up to dry.</p>
+          <p lang="hi">हिंदी के अक्षर भी एक रेखा से लटकते हैं, जैसे तार पर कपड़े। हमने अपना अक्षर सूखने के लिए टाँग दिया।</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>At real size, on a home screen</h2>
+        <p lang="hi">होम स्क्रीन पर, असली आकार में</p>
+        <div class="homes">
+          <div class="home day">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/10-washing-line.svg" alt="" />Idea 10</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/11-swan.svg" alt="" />Idea 11</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/12-strainer.svg" alt="" />Idea 12</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/13-hanging-letter.svg" alt="" />Idea 13</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+          <div class="home night">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/10-washing-line.svg" alt="" />Idea 10</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/11-swan.svg" alt="" />Idea 11</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/12-strainer.svg" alt="" />Idea 12</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/13-hanging-letter.svg" alt="" />Idea 13</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+        </div>
+        <p class="note">Each icon is 48 pixels wide. The green and white neighbours are simple stand-ins for WhatsApp and Gmail, not their real icons.</p>
+        <p class="note" lang="hi">हर आइकन 48 पिक्सेल का है। हरा और सफ़ेद आइकन WhatsApp और Gmail की जगह दिखाने के लिए हैं, उनके असली आइकन नहीं।</p>
+      </section>
+
+      <section style="margin-top: 40px">
+        <h2>The six before these</h2>
+        <p lang="hi">इनसे पहले के छह सुझाव</p>
+      </section>
       <section class="ideas">
         <article>
           <img class="big" src="icons/4-drop.svg" alt="The clear drop" />
@@ -117,32 +190,6 @@
           <p lang="hi">एक फ़ोटो, जो खुली जगह पाकर ख़ुश है।</p>
         </article>
       </section>
-
-      <section>
-        <h2>At real size, on a home screen</h2>
-        <p lang="hi">होम स्क्रीन पर, असली आकार में</p>
-        <div class="homes">
-          <div class="home day">
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/4-drop.svg" alt="" />Idea 4</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/5-peel.svg" alt="" />Idea 5</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/6-forward.svg" alt="" />Idea 6</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/7-sun.svg" alt="" />Idea 7</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/8-grid.svg" alt="" />Idea 8</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/9-happy.svg" alt="" />Idea 9</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-          </div>
-          <div class="home night">
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/4-drop.svg" alt="" />Idea 4</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/5-peel.svg" alt="" />Idea 5</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/6-forward.svg" alt="" />Idea 6</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/7-sun.svg" alt="" />Idea 7</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/8-grid.svg" alt="" />Idea 8</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/9-happy.svg" alt="" />Idea 9</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M13 33V17l11 9 11-9v16" fill="none" stroke="#e0443a" stroke-width="4.5" stroke-linejoin="round"/></svg>Mail</span></div>
-          </div>
-        </div>
-        <p class="note">Each icon is 48 pixels wide. The green and white neighbours are simple stand-ins for WhatsApp and Gmail, not their real icons.</p>
-        <p class="note" lang="hi">हर आइकन 48 पिक्सेल का है। हरा और सफ़ेद आइकन WhatsApp और Gmail की जगह दिखाने के लिए हैं, उनके असली आइकन नहीं।</p>
-      </section>
-
       <section style="margin-top: 40px">
         <h2>The first three ideas</h2>
         <p lang="hi">पहले तीन सुझाव</p>
