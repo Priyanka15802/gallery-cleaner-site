@@ -1,2 +1,3 @@
-# gallery-cleaner-site
-The website of the gallery cleaner.
+# Website
+
+Everything in `public/` is published automatically.
