@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Six more ideas for the app icon</title>
+    <style>
+      @font-face {
+        font-family: "Anek";
+        src: url("icons/anek-preview.woff2") format("woff2");
+        font-weight: 400 800;
+      }
+      :root { color-scheme: light dark; --bg: #f4f8f9; --card: #fff; --text: #10262e; --soft: #4a626b; --line: #d0dce0; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0c171b; --card: #14242a; --text: #e8f1f4; --soft: #a9bdc5; --line: #2c434c; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.5 Anek, system-ui, sans-serif; }
+      main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+      h1 { font-size: 34px; line-height: 1.15; font-weight: 700; margin: 0; }
+      h2 { font-size: 24px; line-height: 1.25; font-weight: 700; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      [lang="hi"] { color: var(--soft); }
+      header p { margin-top: 8px; max-width: 60ch; }
+      .ideas { display: grid; gap: 16px; margin: 28px 0 40px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      article { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
+      article h2 { margin-top: 18px; }
+      article p { margin-top: 6px; }
+      .ideas.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+      .big { display: block; width: 100%; max-width: 240px; margin: 0 auto; border-radius: 23%; }
+      .shapes { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 16px; }
+      .squircle { border-radius: 23%; }
+      .round { border-radius: 50%; }
+      .homes { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .home { border-radius: 24px; padding: 22px 8px; display: grid; gap: 22px; border: 1px solid var(--line); }
+      .home.day { background: #dfe9ec; color: #10262e; }
+      .home.night { background: #16222b; color: #e8f1f4; }
+      .row { display: flex; justify-content: space-evenly; }
+      .row span { display: grid; justify-items: center; gap: 4px; font-size: 13px; line-height: 1.2; width: 64px; }
+      .row img, .row svg { width: 48px; height: 48px; border-radius: 50%; display: block; }
+      .note { margin-top: 12px; font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Six more ideas for the app icon</h1>
+        <p>Each keeps what works in <a href="icons.html">number 2</a>: one clear photo in front, the extras fading away.</p>
+      </header>
+
+      <section class="ideas">
+        <article>
+          <img class="big" src="icons/4-tidy-stack.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/4-tidy-stack.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/4-tidy-stack.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/4-tidy-stack.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>4. Tidy stack</h2>
+          <p>Number 2, redrawn. The cards behind are wider, so it no longer looks like a jar.</p>
+        </article>
+        <article>
+          <img class="big" src="icons/5-fan.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/5-fan.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/5-fan.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/5-fan.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>5. Photo fan</h2>
+          <p>Three photos held like a fan. The clear one stays in front.</p>
+        </article>
+        <article>
+          <img class="big" src="icons/6-family.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/6-family.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/6-family.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/6-family.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>6. Family photo</h2>
+          <p>The photo worth keeping is a family one. Yellow stands out beside chat and mail.</p>
+        </article>
+        <article>
+          <img class="big" src="icons/7-heart.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/7-heart.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/7-heart.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/7-heart.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>7. The photo you love</h2>
+          <p>A heart takes the place of the sun, and the extras drop away.</p>
+        </article>
+        <article>
+          <img class="big" src="icons/8-slide.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/8-slide.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/8-slide.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/8-slide.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>8. Sliding away</h2>
+          <p>Your photo stays still while the others slide off to the side.</p>
+        </article>
+        <article>
+          <img class="big" src="icons/9-goodmorning.svg" alt="" />
+          <div class="shapes">
+            <img class="squircle" src="icons/9-goodmorning.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/9-goodmorning.svg" width="72" height="72" alt="" />
+            <img class="round" src="icons/9-goodmorning.svg" width="48" height="48" alt="" />
+          </div>
+          <h2>9. Good morning goes</h2>
+          <p>A good-morning message fades. Your family photo stays.</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>At real size, on a home screen</h2>
+        <div class="homes">
+          <div class="home day">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/4-tidy-stack.svg" alt="" />4</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/5-fan.svg" alt="" />5</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/6-family.svg" alt="" />6</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/7-heart.svg" alt="" />7</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/8-slide.svg" alt="" />8</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/9-goodmorning.svg" alt="" />9</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+          <div class="home night">
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/4-tidy-stack.svg" alt="" />4</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/5-fan.svg" alt="" />5</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/6-family.svg" alt="" />6</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/7-heart.svg" alt="" />7</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/8-slide.svg" alt="" />8</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+            <div class="row"><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#25d366"/><path d="M24 11a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24z" fill="#fff"/></svg>Chat</span><span><img src="icons/9-goodmorning.svg" alt="" />9</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff"/><path d="M12 16h24v16H12z" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/><path d="M12 17l12 9 12-9" fill="none" stroke="#5b6b73" stroke-width="3" stroke-linejoin="round"/></svg>Mail</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
