@@ -5,6 +5,7 @@ Everything in `public/` is published automatically after a push to `main`.
 - English pages are in `public/`, and their Hindi twins have the same file names in `public/hi/`. Change both together.
 - Colours are named at the top of `public/site.css`.
 - Search for `class="blank"` to find what the owner still has to fill in: a name and a support email. When they are filled in, delete the `robots` line from every page, so that search engines can list the site.
+- `bash design/share.sh` draws `public/share-en.jpg` and `public/share-hi.jpg`, the picture that appears when someone sends a link to the site. Run it again after a new name, icon or tagline. That picture and the page's own address in the `<head>` are full addresses, because other sites read them. All other links stay relative. A new or renamed page needs the same lines.
 - `public/fonts/` holds Anek Latin and Anek Devanagari, under the SIL Open Font License in `OFL.txt`.
 - `public/privacy.html` and `public/hi/privacy.html` are also shown inside the app. Change them together with `apps/app/assets/privacy/` in the `gallery-cleaner` repository.
 - `public/samples.html` has made-up cards for the stores' reviewers. The cards come from that repository's `testdata/make_gallery.py`.

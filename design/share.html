@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- The picture people see when someone sends a link to the website.
+     bash design/share.sh writes public/share-en.jpg and public/share-hi.jpg from it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share picture</title>
+    <style>
+      @font-face { font-family: "Anek"; src: url("../public/fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0000-00FF, U+2000-206F, U+20B9; }
+      @font-face { font-family: "Anek"; src: url("../public/fonts/anek-devanagari.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+      * { box-sizing: border-box; margin: 0; }
+      body { width: 1200px; height: 630px; overflow: hidden; background: #f4f8f9; color: #10262e; font-family: "Anek", sans-serif; position: relative; }
+      .text { position: absolute; left: 64px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+      .brand { display: flex; align-items: center; gap: 22px; font-size: 46px; font-weight: 700; line-height: 1; margin-bottom: 40px; }
+      .brand img { width: 104px; height: 104px; border-radius: 24px; }
+      h1 { font-size: 74px; font-weight: 800; line-height: 1.06; letter-spacing: -0.012em; }
+      html[lang="hi"] h1 { font-size: 84px; line-height: 1.24; letter-spacing: 0; }
+      p { font-size: 32px; line-height: 1.35; color: #48606a; margin-top: 30px; }
+      .wall { position: absolute; left: 664px; top: -46px; display: grid; grid-template-columns: repeat(4, 152px); gap: 12px; }
+      .tile { width: 152px; height: 152px; border-radius: 15px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 8px; font-weight: 700; font-size: 28px; line-height: 1.2; }
+      .tile svg { width: 152px; height: 152px; margin: -8px; display: block; }
+      /* Clearing goes from left to right: the last forwards are still bright. */
+      .forward { opacity: 0.16; } .forward:nth-child(4n + 2) { opacity: 0.34; } .forward:nth-child(4n + 3) { opacity: 0.72; } .forward:nth-child(4n) { opacity: 1; }
+      .f1 { background: #f7c843; color: #5b1d00; } .f2 { background: #1f3f7a; color: #fff; } .f3 { background: #d63a5e; color: #fff; }
+      .f4 { background: #bfe5f5; color: #0e3a52; } .f5 { background: #f0b3cf; color: #5a1233; }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="brand"><img src="../public/icon-180.png" alt="" /><span id="name"></span></div>
+      <h1 id="line"></h1>
+      <p id="what"></p>
+    </div>
+    <div class="wall" id="wall"></div>
+    <script>
+      const words = {
+        en: ["Tidymento", "Clear the forwards.<br />Keep the memories.", "A private gallery cleaner<br />for Android and iPhone"],
+        hi: ["टाइडीमेंटो", "फ़ॉरवर्ड साफ़,<br />यादें पास।", "गैलरी साफ़ करने वाला प्राइवेट ऐप,<br />एंड्रॉइड और आईफ़ोन के लिए"],
+      };
+      const lang = location.hash === "#hi" ? "hi" : "en";
+      document.documentElement.lang = lang;
+      ["name", "line", "what"].forEach((id, i) => (document.getElementById(id).innerHTML = words[lang][i]));
+    </script>
+    <script src="share-wall.js"></script>
+  </body>
+</html>
