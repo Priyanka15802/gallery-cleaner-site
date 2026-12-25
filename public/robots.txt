@@ -1,0 +1,6 @@
+# Every page may be read. Pages that should not be listed say so themselves with "noindex",
+# and a search engine only sees that when it may open the page.
+User-agent: *
+Disallow:
+
+Sitemap: https://tidymento.app/sitemap.xml

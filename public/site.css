@@ -43,16 +43,23 @@
   unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC;
 }
 
+/* Until Anek has arrived, the phone's own letters stand in at Anek's width, so that the text does not jump. */
+@font-face { font-family: "Stand-in"; src: local("Roboto"), local("Roboto Regular"); font-weight: 400; size-adjust: 94%; }
+@font-face { font-family: "Stand-in"; src: local("Roboto Bold"); font-weight: 700; size-adjust: 97.6%; }
+@font-face { font-family: "Stand-in Arial"; src: local("Arial"), local("Liberation Sans"); font-weight: 400; size-adjust: 93.5%; }
+@font-face { font-family: "Stand-in Arial"; src: local("Arial Bold"), local("Liberation Sans Bold"); font-weight: 700; size-adjust: 91.6%; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 400 1.125rem/1.6 "Anek Latin", "Anek Devanagari", system-ui, sans-serif;
+  font: 400 1.125rem/1.6 "Anek Latin", "Stand-in", "Stand-in Arial", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
-:lang(hi) body, body:lang(hi) { line-height: 1.75; }
+/* Only Hindi pages load the Hindi font (250 KB). The few Hindi words on English pages use the phone's own. */
+body:lang(hi) { line-height: 1.75; font-family: "Anek Latin", "Anek Devanagari", "Stand-in", "Stand-in Arial", system-ui, sans-serif; }
 .wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
 a { color: var(--primary); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
