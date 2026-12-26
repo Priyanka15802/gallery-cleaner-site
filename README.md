@@ -23,6 +23,10 @@ Everything in `public/` is published automatically after a push to `main`.
   - When the app is out, change the last sentence of each guide, which says that it is not out yet.
 - `public/samples.html` has made-up cards for the stores' reviewers. The cards come from that repository's `testdata/make_gallery.py`.
 - `public/testers.html` is for the people invited to the closed test on Google Play. It keeps `noindex` for good, is not in the sitemap, and no other page links to it: send its address by hand. When the test is published, put the joining link in place of the marked gap and remove the line "The test has not started yet", in both languages. After the test, take both pages away.
+- `public/read/` has a page for each language (`hi`, `mr`, `gu`, `bn`, `ta`, `te`), for people who grew up with it: first the questions that Track C left open, then every line of the app with a number, its meaning and pictures. They are made by `python3 design/read.py ../gallery-cleaner`, so never change them by hand.
+  - They are in English and the language itself, the one exception from "English and Hindi". They say `noindex`, no page links to them, and they are not in the sitemap: the owner sends the address to one person per language.
+  - Answers come back to him as "57: …" or "Q3: …". The `id` of a numbered line is its name in `apps/app/lib/l10n/app_<language>.arb`; `festival-…` is a name in `festivalName`, and `store-…` a paragraph of the store text. What each question is about stands in `QUESTIONS` in the script.
+  - Make the pages again only when the answers to the old numbers are in the app. Take the folder away before the launch.
 - `public/404.html` is shown for any wrong address, so its links are not relative. They start at the top of https://tidymento.app/.
 - The support address stands on the privacy, terms and support pages, in both languages. It comes from `brand/brand.json` in the `gallery-cleaner` repository.
 - `design/` keeps the icon ideas from December 2026. It is not published.
