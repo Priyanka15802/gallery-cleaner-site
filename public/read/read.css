@@ -1,0 +1,24 @@
+/* The reading pages: a number, the line, and below it what it should mean. */
+.example { background: var(--primary-soft); color: var(--on-primary-soft); border-radius: 0.4rem; padding: 0.1em 0.5em; white-space: nowrap; }
+.lines { list-style: none; padding: 0; margin-top: 1rem; border-top: 1px solid var(--outline-soft); }
+.lines li[data-n] { position: relative; margin: 0; padding: 0.85rem 0 0.85rem 3.5rem; border-bottom: 1px solid var(--outline-soft); min-height: 3.6rem; }
+.lines li[data-n]::before {
+  content: attr(data-n);
+  position: absolute; left: 0; top: 0.85rem; min-width: 2.6rem; padding: 0.1rem 0.4rem;
+  border-radius: 0.5rem; background: var(--primary-soft); color: var(--on-primary-soft);
+  font: 700 1rem/1.7 "Anek Latin", "Stand-in", "Stand-in Arial", system-ui, sans-serif; text-align: center;
+}
+.lines p { margin: 0; }
+.lines p[lang], .lines b[lang], .lines li[lang] { font-size: 1.2rem; font-weight: 400; line-height: 1.7; font-family: "Anek Latin", system-ui, sans-serif; }
+.lines .en, .lines .or { color: var(--text-muted); font-size: 1rem; line-height: 1.5; }
+.lines .en { margin-top: 0.15rem; }
+.questions .now { margin-top: 0.35rem; }
+.questions b[lang] { font-weight: 700; }
+.questions p.or { margin-top: 0.35rem; }
+.questions ul.or { margin-top: 0.1rem; padding-left: 1.2rem; }
+.questions ul.or li + li { margin-top: 0; }
+.questions ul.or li { color: var(--text); }
+.shots { display: flex; gap: 0.75rem; overflow-x: auto; margin-top: 1rem; padding-bottom: 0.5rem; scroll-snap-type: x proximity; }
+.shots img { flex: none; display: block; width: 15rem; max-width: 78vw; height: auto; border: 1px solid var(--outline-soft); border-radius: 1.1rem; scroll-snap-align: start; }
+.days { columns: 1; }
+@media (min-width: 40rem) { .days { columns: 2; column-gap: 2rem; } .days li { break-inside: avoid; } }
