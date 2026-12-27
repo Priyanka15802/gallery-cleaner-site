@@ -5,8 +5,10 @@ reads every line of the app and tells us which ones sound wrong.
     python3 design/read.py ../gallery-cleaner
 
 Needs Pillow. The lines, pictures and store texts come from the app's repository, so run
-it again after its words have changed. A number stays with its line as long as no line
-comes or goes; the line's name in the app stands in the page as the id of its number.
+it again after its words have changed. A number stays with its line for good, also when
+lines come and go, so that an answer to an older page is still understood: the numbers
+are kept in design/read_numbers.json, and a new line gets the next free one. The line's
+name in the app stands in the page as the id of its number.
 """
 import html
 import json
@@ -19,6 +21,7 @@ from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "public" / "read"
+NUMBERS = HERE / "read_numbers.json"
 APP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "../gallery-cleaner").resolve()
 
 LANGUAGES = {
@@ -34,7 +37,7 @@ LANGUAGES = {
 # the names of the lines, and the pictures that show them.
 PARTS = [
     ("The first screens", ["welcome", "permission"], ["welcome", "permission", "permission_some"]),
-    ("While it looks through the photos", ["shelvesTitle", "scan", "first", "notice"], ["scan_start", "scan", "scan_notice", "scan_warm"]),
+    ("While it looks through the photos", ["shelvesTitle", "scan", "behind", "first", "notice"], ["scan_start", "scan", "scan_notice", "scan_warm"]),
     ("The shelves", ["shelf", "nothing", "calm", "devotionalNote", "notSureNote", "protectedNote", "copiesNote", "festival"], ["shelves", "nothing_found"]),
     ("Looking at the pictures and choosing", ["review", "image", "why", "reason", "guard", "swipe"], ["review", "large_view", "review_copies", "swipe"]),
     ("Moving pictures to the bin", ["confirm", "cancel", "moveCancelled", "someFailed", "done", "kept", "rating", "share"], ["confirm", "done", "done_kept", "share_card"]),
@@ -265,10 +268,11 @@ def page(lang):
         order.append((title, pictures, found))
     left = [k for k in left if k != "festivalName"]
     assert not left, f"no place for {left}"
-    number = {}
+    number = json.loads(NUMBERS.read_text(encoding="utf-8"))
     for _, _, found in order:
         for k in found:
-            number[k] = len(number) + 1
+            number.setdefault(k, max(number.values(), default=0) + 1)
+    NUMBERS.write_text(json.dumps(number, indent=0) + "\n", encoding="utf-8")
 
     def words(ref):
         if ref.startswith("="):
@@ -396,7 +400,7 @@ def page(lang):
     </footer>
   </body>
 </html>
-""", len(number), len(questions)
+""", sum(len(found) for _, _, found in order), len(questions)
 
 
 def main():
