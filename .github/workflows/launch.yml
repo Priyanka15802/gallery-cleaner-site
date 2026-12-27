@@ -1,0 +1,16 @@
+name: launch
+# Tries the command for the day of the launch in a copy, so that it still fits the pages. Publishes nothing.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 design/launch.py android --try "$RUNNER_TEMP/android"
+      - run: python3 design/launch.py both https://apps.apple.com/app/id1234567890 --try "$RUNNER_TEMP/both"
