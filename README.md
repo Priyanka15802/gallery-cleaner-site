@@ -4,13 +4,13 @@ Everything in `public/` is published automatically after a push to `main`.
 
 - English pages are in `public/`, and their Hindi twins have the same file names in `public/hi/`. Change both together.
 - Colours are named at the top of `public/site.css`.
-- Search for `class="blank"` to find what the owner still has to fill in: a name on Privacy and Terms, and the link for joining on `testers.html`. The two do not wait for each other. In the same change as the name, take `noindex` off, so that search engines can list the site:
+- Search for `class="blank"` to find what the owner still has to fill in: a name on Privacy, Terms and `press.html`, and the link for joining on `testers.html`. The two do not wait for each other. In the same change as the name, take `noindex` off, so that search engines can list the site:
 
   ```
   perl -0pi -e 's/ *<!-- Remove this line and the next.*\n.*\n//' public/*.html public/hi/*.html
   ```
 
-  After that only `404.html`, the two `samples.html` and the two `testers.html` say `noindex`, and they keep it.
+  After that only `404.html`, the two `samples.html` and the two `testers.html` say `noindex`, and they keep it. The two `press.html` say it until the launch.
 - `public/sitemap.xml` lists the pages for search engines. A new page needs its two addresses there, and the three `hreflang` lines in its `<head>`: English, Hindi and `x-default`, always as full addresses. `public/robots.txt` lets every page be read, because a search engine that may not open a page never sees its `noindex`.
 - On both `questions.html` pages, the `itemprop` marks tell search engines what is a question and what is its answer. Copy the whole block of a question to add one.
 - English pages do not load the Hindi font, which is 250 KB. Their few Hindi words use the phone's own letters. `Stand-in` in `site.css` keeps the text from jumping while Anek loads.
@@ -23,6 +23,11 @@ Everything in `public/` is published automatically after a push to `main`.
   - When the app is out, change the last sentence of each guide, which says that it is not out yet.
 - `public/samples.html` has made-up cards for the stores' reviewers. The cards come from that repository's `testdata/make_gallery.py`.
 - `public/testers.html` is for the people invited to the closed test on Google Play. It keeps `noindex` for good, is not in the sitemap, and no other page links to it: send its address by hand. When the test is published, put the joining link in place of the marked gap and remove the line "The test has not started yet", in both languages. After the test, take both pages away.
+- `public/press.html` is for people who write about apps. Until the launch it keeps `noindex`, is not in the sitemap, and no page links to it.
+  - It says only what is true on the date at its top. When the app changes, read "The facts", "Numbers we do not have" and "Where it stands today" again, in both languages, and change the date. The line about real phones goes out of date first: change it, and the one about App Privacy Report, once the app has run on a real iPhone. Screenshots and "Tell me when it's done" are left out until the app has them (A37 and A35 in the `gallery-cleaner` repository).
+  - Its first two texts have exactly 50 and 100 words, in both languages.
+  - `bash design/press.sh ../gallery-cleaner [folder with the films]` makes everything in `public/press/`. The text in the zip is `design/press-read-me.txt`. The Hindi page shows the English film until somebody who grew up with Hindi has read the Hindi one.
+  - On the day of the launch: change the status line, "Where it stands today" and the sentence that checks have to wait, take `noindex` off by hand, add both addresses to the sitemap, and link the page from the foot of every page.
 - `public/read/` has a page for each language (`hi`, `mr`, `gu`, `bn`, `ta`, `te`), for people who grew up with it: first the questions that Track C left open, then every line of the app with a number, its meaning and pictures. They are made by `python3 design/read.py ../gallery-cleaner`, so never change them by hand.
   - They are in English and the language itself, the one exception from "English and Hindi". They say `noindex`, no page links to them, and they are not in the sitemap: the owner sends the address to one person per language.
   - Answers come back to him as "57: …" or "Q3: …". The `id` of a numbered line is its name in `apps/app/lib/l10n/app_<language>.arb`; `festival-…` is a name in `festivalName`, and `store-…` a paragraph of the store text. What each question is about stands in `QUESTIONS` in the script.
