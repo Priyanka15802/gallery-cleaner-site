@@ -38,7 +38,7 @@ LANGUAGES = {
 PARTS = [
     ("The first screens", ["welcome", "permission"], ["welcome", "permission", "permission_some"]),
     ("While it looks through the photos", ["shelvesTitle", "scan", "behind", "first", "notice"], ["scan_start", "scan", "scan_notice", "scan_warm"]),
-    ("The shelves", ["shelf", "nothing", "calm", "devotionalNote", "notSureNote", "protectedNote", "copiesNote", "festival"], ["shelves", "nothing_found"]),
+    ("The shelves", ["newSince", "shelf", "nothing", "calm", "devotionalNote", "notSureNote", "protectedNote", "copiesNote", "festival"], ["shelves", "nothing_found"]),
     ("Looking at the pictures and choosing", ["review", "image", "why", "reason", "guard", "swipe"], ["review", "large_view", "review_copies", "swipe"]),
     ("Moving pictures to the bin", ["confirm", "cancel", "moveCancelled", "someFailed", "done", "kept", "rating", "share"], ["confirm", "done", "done_kept", "share_card"]),
     ("The bin", ["bin", "backToShelves", "tryAgain"], ["bin"]),
@@ -404,6 +404,8 @@ def page(lang):
 
 
 def main():
+    for lang in LANGUAGES:
+        page(lang)  # Stops here, with the old pages in place, if a new line has no part yet.
     if OUT.exists():
         for old in OUT.iterdir():
             if old.name != "read.css":
