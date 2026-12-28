@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- A draft for the owner (C42). Linked from nowhere, not in the sitemap. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Draft: four moments that move in the app</title>
+    <link rel="icon" href="../icon-180.png" type="image/png" sizes="180x180" />
+    <style>
+      /* The site's colours (site.css), the same as in the app (packages/ui_kit colors.dart). */
+      :root {
+        color-scheme: light dark;
+        --background: #f4f8f9;
+        --surface: #ffffff;
+        --surface-muted: #e6eef1;
+        --text: #10262e;
+        --text-muted: #48606a;
+        --outline-soft: #d0dce0;
+        --primary: #0b5570;
+        --on-primary: #ffffff;
+        --primary-soft: #d5f1f9;
+        --on-primary-soft: #083f54;
+        --accent: #b3154f;
+        --phone: #0f1a1e;
+        --shadow: 0 10px 30px rgba(16, 38, 46, 0.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #0c171b;
+          --surface: #14242a;
+          --surface-muted: #1e323a;
+          --text: #e8f1f4;
+          --text-muted: #a9bdc5;
+          --outline-soft: #2c434c;
+          --primary: #8fddf2;
+          --on-primary: #06303f;
+          --primary-soft: #123f50;
+          --on-primary-soft: #cdf1fb;
+          --accent: #ff9dbb;
+          --phone: #000;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      @font-face {
+        font-family: "Anek Latin";
+        src: url("../fonts/anek-latin.woff2") format("woff2");
+        font-weight: 100 800;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 18px/1.5 "Anek Latin", Roboto, system-ui, sans-serif;
+      }
+      main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 32px; line-height: 1.15; margin: 8px 0 12px; }
+      h2 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
+      p { margin: 0 0 12px; }
+      .muted { color: var(--text-muted); }
+      .small { font-size: 15px; }
+      .draft {
+        display: inline-block; font-size: 14px; font-weight: 600;
+        background: var(--primary-soft); color: var(--on-primary-soft);
+        padding: 2px 10px; border-radius: 99px;
+      }
+      section.moment {
+        margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--outline-soft);
+      }
+      .stage { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 14px; }
+      .notes { flex: 1 1 240px; min-width: 0; }
+      .notes ul { margin: 0 0 12px; padding-left: 20px; }
+      .notes li { margin-bottom: 6px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      button.page {
+        font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 16px;
+        border-radius: 22px; border: 1px solid var(--primary); background: transparent;
+        color: var(--primary); cursor: pointer;
+      }
+      button.page[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+      .global {
+        background: var(--surface); border: 1px solid var(--outline-soft);
+        border-radius: 16px; padding: 14px 16px; margin: 20px 0 0;
+      }
+      .global p { margin: 0 0 8px; }
+      noscript p, .nojs { background: var(--surface); border-radius: 12px; padding: 12px 16px; }
+
+      /* ---------- The phone: always 288 by 600, so every place in it is known. ---------- */
+      .phone {
+        flex: 0 0 auto; width: 304px; height: 616px; padding: 8px; border-radius: 40px;
+        background: var(--phone); box-shadow: var(--shadow); margin: 0 auto;
+      }
+      .screen {
+        position: relative; width: 288px; height: 600px; border-radius: 32px; overflow: hidden;
+        background: var(--background); color: var(--text);
+        font: 14px/1.4 Roboto, "Noto Sans", system-ui, sans-serif;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none;
+      }
+      .status { height: 28px; display: flex; justify-content: space-between; align-items: center;
+        padding: 0 20px; font-size: 12px; font-weight: 500; color: var(--text); }
+      .bar { height: 48px; display: flex; align-items: center; padding: 0 8px 0 16px; gap: 8px; }
+      .bar .title { flex: 1; font-size: 19px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+      .bar svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.8; margin: 0 6px; }
+      .body { padding: 0 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--outline-soft); border-radius: 16px;
+        padding: 12px; margin-bottom: 10px;
+      }
+      .heading { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
+      .line { font-size: 13px; color: var(--text-muted); margin: 0; }
+      .row { display: flex; gap: 6px; margin-top: 10px; }
+      .place { width: 56px; height: 56px; border-radius: 8px; background: var(--surface-muted); overflow: hidden; position: relative; }
+      .place > canvas, .tile > canvas { display: block; width: 100%; height: 100%; }
+      .progress { flex: 1; min-width: 0; }
+      .track { height: 6px; border-radius: 3px; background: var(--surface-muted); overflow: hidden; }
+      .fill { height: 100%; width: 0; background: var(--primary); border-radius: 3px; }
+      .count { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 22px;
+        font-weight: 600; font-size: 14px; padding: 0 16px; margin-top: 8px;
+        background: var(--primary); color: var(--on-primary);
+      }
+      .btn.quiet { background: transparent; color: var(--primary); padding: 0 8px; }
+      .btn.second { background: var(--primary-soft); color: var(--on-primary-soft); }
+      .btn.pressed { filter: brightness(0.85); }
+      .grid { display: grid; grid-template-columns: repeat(3, 82px); gap: 6px; margin: 10px 0; }
+      .tile { position: relative; width: 82px; height: 82px; border-radius: 8px; overflow: hidden; background: var(--surface-muted); }
+      .tick {
+        position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--primary); border: 2px solid #fff;
+      }
+      .tick::after {
+        content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px;
+        border: solid var(--on-primary); border-width: 0 2px 2px 0; transform: rotate(45deg);
+      }
+      .layer { position: absolute; inset: 0; }
+      .flyer {
+        position: absolute; left: 0; top: 0; border-radius: 8px; overflow: hidden; pointer-events: none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); will-change: transform, opacity;
+      }
+      .flyer > canvas { display: block; width: 100%; height: 100%; }
+      canvas.lens { position: absolute; pointer-events: none; }
+      .dialog-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.42); display: none; }
+      .dialog {
+        position: absolute; left: 22px; right: 22px; top: 200px; background: var(--surface); color: var(--text);
+        border-radius: 24px; padding: 22px 20px 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      }
+      .dialog p { margin: 0 0 14px; font-size: 16px; }
+      .dialog .who { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+      .dialog .choices { display: flex; justify-content: flex-end; gap: 6px; }
+      .dialog .choices span { padding: 10px 14px; border-radius: 20px; color: var(--primary); font-weight: 600; }
+      .dialog .choices span.pressed { background: var(--primary-soft); }
+      .done-drawing { display: flex; justify-content: center; height: 52px; margin: 18px 0 12px; }
+      .done-drawing .tile { width: 34px; height: 34px; margin: 9px 3px; border-radius: 6px; flex: 0 0 auto; }
+      .big { font-size: 26px; font-weight: 600; margin: 6px 0 4px; }
+
+      /* One by one */
+      .swipe-area { position: relative; height: 330px; margin-top: 6px; }
+      .swipe-card {
+        position: absolute; left: 22px; top: 10px; width: 216px; height: 270px; border-radius: 16px;
+        overflow: hidden; background: var(--surface-muted); touch-action: none; cursor: grab;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); will-change: transform;
+      }
+      .swipe-card > canvas { display: block; width: 100%; height: 100%; }
+      .swipe-card .word {
+        position: absolute; top: 14px; padding: 4px 12px; border-radius: 14px; font-weight: 700; font-size: 16px;
+        background: var(--surface); color: var(--text); opacity: 0;
+      }
+      .swipe-card .word.bin { right: 14px; }
+      .swipe-card .word.keep { left: 14px; }
+      .choices2 { display: flex; gap: 10px; }
+      .choices2 .btn { flex: 1; position: relative; overflow: visible; }
+      .pile { position: absolute; top: 284px; width: 44px; height: 44px; }
+      .pile.bin { left: 40px; } .pile.keep { left: 176px; }
+      .pile .flyer { width: 40px; height: 40px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); border-radius: 6px; }
+      .shelf { will-change: transform; transform-origin: 50% 100%; }
+      .shelf .place { width: 56px; height: 56px; }
+      .pager { font-size: 13px; color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums; }
+      .hidden { visibility: hidden; }
+      @media (max-width: 335px) { .phone { width: 288px; height: 600px; padding: 0; border-radius: 32px; } }
+    </style>
+  </head>
+  <body>
+    <main id="main">
+      <p><span class="draft">Draft for your yes · C42</span></p>
+      <h1>Four moments that move</h1>
+      <p>
+        Each phone below plays one moment on the app's screens as they are today. The words and buttons stay
+        exactly as they are, and nothing new appears to read or tap. Only what is already there comes alive.
+      </p>
+      <p class="muted small">
+        The pictures are drawn for this page, with no real people or cards. In the app the moments are built
+        with Flutter's own tools, so they will look a little sharper than here.
+      </p>
+      <div class="global">
+        <p class="small" id="stillNote">
+          When a phone asks for less motion, has a low battery or is warm, the app keeps all four still.
+          This switch shows how that looks.
+        </p>
+        <button class="page" type="button" id="stillAll" aria-pressed="false">Show them still</button>
+      </div>
+      <noscript>
+        <p>This draft needs JavaScript to move. Without it you see each screen as it stands still, which is how the app looks when a phone asks for less motion.</p>
+      </noscript>
+
+      <section class="moment" id="m1">
+        <h2>1. The search</h2>
+        <p>The lens of our camera turns like the door of a washing machine. Cards go in as fast as the phone really opens images, and the lens rests when the search rests.</p>
+        <div class="stage">
+          <div class="phone" role="img" aria-label="Your forwards while the search runs. A small lens beside the progress bar turns, and tiny cards drop into it.">
+            <div class="screen" aria-hidden="true">
+              <div class="status"><span>5:12</span><span>▾ ▮</span></div>
+              <div class="bar">
+                <span class="title">Your forwards</span>
+                <svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+              </div>
+              <div class="body">
+                <div class="card">
+                  <p class="heading" id="m1-first">What the app finds shows up here.</p>
+                  <div class="row" id="m1-row">
+                    <div class="place"></div><div class="place"></div><div class="place"></div><div class="place"></div>
+                  </div>
+                </div>
+                <p class="line" id="m1-still" style="margin:4px 0 6px">Still looking. You don't have to wait.</p>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div id="m1-lensplace" style="width:40px;height:40px;flex:0 0 40px;position:relative"></div>
+                  <div class="progress">
+                    <div class="track"><div class="fill" id="m1-fill"></div></div>
+                    <div class="count" id="m1-count">0 of 8,532</div>
+                  </div>
+                  <div class="btn quiet" style="margin:0">Stop</div>
+                </div>
+                <div class="card" style="margin-top:14px">
+                  <p class="heading">Good morning and good night</p>
+                  <p class="line" id="m1-shelf1">0 images, 0 MB</p>
+                  <div class="row" id="m1-row1"><div class="place"></div><div class="place"></div><div class="place"></div><div class="place"></div></div>
+                </div>
+                <div class="card">
+                  <p class="heading">Festivals</p>
+                  <p class="line" id="m1-shelf2">0 images, 0 MB</p>
+                </div>
+              </div>
+              <div class="layer" id="m1-layer"></div>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="controls">
+              <button class="page" type="button" id="m1-rest" aria-pressed="false">Let the phone get warm</button>
+              <button class="page" type="button" id="m1-restart">Start again</button>
+            </div>
+            <ul class="small">
+              <li>The lens is as big as the Stop button and sits where nothing stands today, so no line moves.</li>
+              <li>Its speed follows the real count. When the phone is warm or the battery is low, the search rests and the lens slows to a stop in under a second.</li>
+              <li>At most five little cards a second go in, each standing for many images, so a fast phone does not make it busy.</li>
+              <li>Drawn in the same frame as the progress bar. The search itself does no extra work for it.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="moment" id="m2">
+        <h2>2. Moving to the bin</h2>
+        <p>After the phone's yes, the ticked images lift off and are drawn into the lens in less than a second, and Done opens with the clean picture.</p>
+        <div class="stage">
+          <div class="phone" role="img" aria-label="A shelf with twelve ticked images. After Move to bin and the phone's yes, they lift off and fly into a turning lens, and Done appears with the picture of the photos that stay.">
+            <div class="screen" aria-hidden="true">
+              <div class="status"><span>5:14</span><span>▾ ▮</span></div>
+              <div class="layer" id="m2-review">
+                <div style="height:28px"></div>
+                <div class="bar"><span class="title" style="font-size:17px">Good morning and good night</span></div>
+                <div class="body">
+                  <p class="line">12 images ticked</p>
+                  <div class="grid" id="m2-grid"></div>
+                  <div class="btn" id="m2-move">Move to bin</div>
+                  <p class="line" style="margin-top:8px">Nothing moves until you say so.</p>
+                </div>
+              </div>
+              <div class="layer hidden" id="m2-done" style="z-index:3">
+                <div style="height:28px"></div>
+                <div class="body" style="padding-top:20px">
+                  <div class="done-drawing" id="m2-drawing"></div>
+                  <p class="big">Done</p>
+                  <p class="line" style="font-size:14px">12 images are in the bin. Empty it to free 18 MB.</p>
+                  <div class="btn" style="margin-top:16px">Free the space now</div>
+                  <div class="btn quiet">Share a card</div>
+                  <div class="btn quiet">Back to your forwards</div>
+                </div>
+              </div>
+              <div class="dialog-veil" id="m2-veil" style="z-index:4">
+                <div class="dialog">
+                  <div class="who">The phone asks</div>
+                  <p>Allow Tidymento to move 12 items to the bin?</p>
+                  <div class="choices"><span>Deny</span><span id="m2-allow">Allow</span></div>
+                </div>
+              </div>
+              <div class="layer" id="m2-layer" style="pointer-events:none;z-index:2"></div>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="controls">
+              <button class="page" type="button" id="m2-play">Play again</button>
+              <button class="page" type="button" id="m2-slow" aria-pressed="false">Slowly</button>
+            </div>
+            <ul class="small">
+              <li>Starts only after the phone's own yes. If the person says no, nothing flies and "Nothing was moved." shows as today.</li>
+              <li>Done is there at once, with its numbers and buttons working from the first frame. The images fly behind its words, so no number is covered, and the flight is over in 0.9 seconds.</li>
+              <li>The lens stands where Done's picture is, and the picture plays as it does now.</li>
+              <li>With more than 12 ticked, 12 fly and the rest go with them unseen, so 500 images take no longer.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="moment" id="m3">
+        <h2>3. Bringing back</h2>
+        <p>The same, backwards. The lens turns the other way, and the images come out of it and fly back up into the gallery.</p>
+        <div class="stage">
+          <div class="phone" role="img" aria-label="The Bin with twelve images. After Bring all back and the phone's yes, a lens turning the other way lets them out, and they fly up and away.">
+            <div class="screen" aria-hidden="true">
+              <div class="status"><span>5:20</span><span>▾ ▮</span></div>
+              <div class="bar"><span class="title">Bin</span></div>
+              <div class="body">
+                <p class="line" id="m3-line" style="font-size:14px;color:var(--text);position:relative;z-index:3">12 images are in the bin. Empty it to free 18 MB.</p>
+                <p class="line" id="m3-hint" style="position:relative;z-index:3">To bring back only some, tap them.</p>
+                <div class="grid" id="m3-grid"></div>
+                <div id="m3-buttons">
+                  <div class="btn">Free the space now</div>
+                  <div class="btn second" id="m3-back">Bring all back</div>
+                </div>
+              </div>
+              <div class="dialog-veil" id="m3-veil" style="z-index:4">
+                <div class="dialog">
+                  <div class="who">The phone asks</div>
+                  <p>Allow Tidymento to restore 12 items from the bin?</p>
+                  <div class="choices"><span>Deny</span><span id="m3-allow">Allow</span></div>
+                </div>
+              </div>
+              <div class="layer" id="m3-layer" style="pointer-events:none;z-index:2"></div>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="controls">
+              <button class="page" type="button" id="m3-play">Play again</button>
+              <button class="page" type="button" id="m3-slow" aria-pressed="false">Slowly</button>
+            </div>
+            <ul class="small">
+              <li>The line "12 images are back in your gallery." is there at once, and the images fly behind it for 0.9 seconds.</li>
+              <li>Bringing back only some works the same way, with just those images.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="moment" id="m4">
+        <h2>4. Shelves and Take a look</h2>
+        <p>Cards with weight. They tilt under the finger, spring back, and settle on their pile with a soft tick of the phone.</p>
+        <div class="stage">
+          <div class="phone" role="img" aria-label="Take a look, one image at a time. The card tilts as you drag it, springs back when let go early, and lands on a small pile above Bin or Keep.">
+            <div class="screen" id="m4-screen">
+              <div class="status" aria-hidden="true"><span>5:25</span><span>▾ ▮</span></div>
+              <div class="bar" aria-hidden="true"><span class="title">Take a look</span></div>
+              <div class="body">
+                <p class="pager" id="m4-pager" aria-hidden="true">1 of 6</p>
+                <div class="swipe-area" id="m4-area"></div>
+                <div class="choices2" aria-hidden="true">
+                  <div class="btn second" id="m4-bin">Bin</div>
+                  <div class="btn second" id="m4-keep">Keep</div>
+                </div>
+                <div class="btn quiet" id="m4-undo" aria-hidden="true">Undo</div>
+              </div>
+              <div class="layer" id="m4-layer" style="pointer-events:none"></div>
+            </div>
+          </div>
+          <div class="notes">
+            <p class="small"><strong>Try it:</strong> drag the card on the phone, or let go halfway. Bin, Keep and Undo work too.</p>
+            <div class="controls">
+              <button class="page" type="button" id="m4-restart">Start again</button>
+            </div>
+            <ul class="small">
+              <li>The card follows the finger at once. The spring only plays after the finger lets go, so nothing waits.</li>
+              <li>The tick is the phone's lightest one, once per card. On an iPhone this page cannot make it, but the app can.</li>
+              <li>The word Bin or Keep on the card is the one there today.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stage" style="margin-top:28px">
+          <div class="phone" role="img" aria-label="Your forwards with three shelves. New pictures drop into a shelf and settle, and a pressed shelf sinks a little and springs back.">
+            <div class="screen" id="m5-screen">
+              <div class="status" aria-hidden="true"><span>5:26</span><span>▾ ▮</span></div>
+              <div class="bar" aria-hidden="true"><span class="title">Your forwards</span></div>
+              <div class="body" id="m5-body" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="notes">
+            <p class="small"><strong>Try it:</strong> press a shelf and hold it for a moment.</p>
+            <div class="controls">
+              <button class="page" type="button" id="m5-more">A new one comes in</button>
+            </div>
+            <ul class="small">
+              <li>A pressed shelf sinks a little, and its pictures sway and settle when you let go.</li>
+              <li>A new picture drops into its place in a shelf, as it slides in today, and settles without a tick, so a long search stays quiet.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="moment">
+        <h2>What stays the same</h2>
+        <ul>
+          <li>No new words, buttons or steps. Each moment can be left out by itself.</li>
+          <li>No moment delays a tap, hides a number or waits for its own end.</li>
+          <li>All four are still when the phone asks for less motion, when the battery is low and when the phone is warm.</li>
+          <li>Screen readers skip them. What they read today stays as it is.</li>
+          <li>Flutter's own tools only, no new package. The app grows by at most 300 KB, and the search is at most 2 in 100 slower. Both are measured before anything merges.</li>
+          <li>Whatever is not good by Friday 1 January, 9 pm, stays out of the first version.</li>
+        </ul>
+        <p>Which of the four should go into the app?</p>
+      </section>
+    </main>
+
+    <script>
+      "use strict";
+      (function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var still = !!reduce;
+        var dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+        /* ---------- Invented pictures, in the colours of the app's own drawing ---------- */
+        var ART = {
+          gm: { words: ["Good", "Morning"], paper: "#F7C843", ink: "#5B1D00", deco: "sun" },
+          gmr: { words: ["Good", "Morning"], paper: "#D63A5E", ink: "#FFFFFF", deco: "flower" },
+          gn: { words: ["Good", "Night"], paper: "#1F3F7A", ink: "#FFFFFF", deco: "moon" },
+          sup: { words: ["सुप्रभात"], paper: "#F7C843", ink: "#5B1D00", deco: "sun" },
+          shr: { words: ["शुभ", "रात्रि"], paper: "#1F3F7A", ink: "#FFFFFF", deco: "moon" },
+          bday: { words: ["जन्मदिन", "मुबारक"], paper: "#D63A5E", ink: "#FFFFFF", deco: "flower" },
+          thought: { words: ["आज का", "सुविचार"], paper: "#BFE5F5", ink: "#0E3A52", deco: "leaf" },
+          ny: { words: ["Happy", "New Year"], paper: "#F3A6C0", ink: "#5A0F2C", deco: "star" },
+          diwali: { words: ["Happy", "Diwali"], paper: "#3B1B5A", ink: "#FFD36B", deco: "lamp" },
+          kite: { photo: "kite" }, sea: { photo: "sea" }, tea: { photo: "tea" }, hills: { photo: "hills" }
+        };
+        var CARDS = ["gm", "sup", "gn", "bday", "thought", "gmr", "shr", "ny", "diwali"];
+        var PHOTOS = ["kite", "sea", "tea", "hills"];
+
+        function paintArt(c, key, w, h) {
+          c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+          var g = c.getContext("2d"); g.scale(dpr, dpr);
+          var a = ART[key]; var s = Math.min(w, h);
+          if (a.photo) { paintPhoto(g, a.photo, w, h); return; }
+          g.fillStyle = a.paper; g.fillRect(0, 0, w, h);
+          g.save(); paintDeco(g, a.deco, w, h, a.ink); g.restore();
+          var lines = a.words.length;
+          var size = s * (lines === 1 ? 0.2 : 0.18);
+          g.fillStyle = a.ink; g.textAlign = "center"; g.textBaseline = "middle";
+          g.font = "700 " + size + "px Roboto, 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif";
+          for (var i = 0; i < lines; i++) {
+            var y = h * 0.56 + (i - (lines - 1) / 2) * size * 1.15;
+            var t = a.words[i];
+            while (g.measureText(t).width > w * 0.86 && size > 4) { size *= 0.92; g.font = "700 " + size + "px Roboto, 'Noto Sans', system-ui, sans-serif"; }
+            g.fillText(t, w / 2, y);
+          }
+        }
+        function paintDeco(g, deco, w, h, ink) {
+          var s = Math.min(w, h);
+          if (deco === "sun") {
+            g.fillStyle = "#FFF2B8"; g.beginPath(); g.arc(w * 0.78, h * 0.2, s * 0.12, 0, 7); g.fill();
+            g.strokeStyle = "#FFF2B8"; g.lineWidth = s * 0.025;
+            for (var i = 0; i < 8; i++) { var r = i * Math.PI / 4; g.beginPath(); g.moveTo(w * 0.78 + Math.cos(r) * s * 0.16, h * 0.2 + Math.sin(r) * s * 0.16); g.lineTo(w * 0.78 + Math.cos(r) * s * 0.22, h * 0.2 + Math.sin(r) * s * 0.22); g.stroke(); }
+          } else if (deco === "moon") {
+            g.fillStyle = "#FFE9A8"; g.beginPath(); g.arc(w * 0.76, h * 0.2, s * 0.11, 0, 7); g.fill();
+            g.fillStyle = "#1F3F7A"; g.beginPath(); g.arc(w * 0.81, h * 0.17, s * 0.1, 0, 7); g.fill();
+            g.fillStyle = "#FFFFFF"; [[0.2, 0.15], [0.35, 0.28], [0.15, 0.85], [0.85, 0.82]].forEach(function (p) { g.beginPath(); g.arc(w * p[0], h * p[1], s * 0.015, 0, 7); g.fill(); });
+          } else if (deco === "flower") {
+            [[0.12, 0.12], [0.88, 0.88]].forEach(function (p) {
+              g.fillStyle = "rgba(255,255,255,0.55)";
+              for (var i = 0; i < 6; i++) { var r = i * Math.PI / 3; g.beginPath(); g.arc(w * p[0] + Math.cos(r) * s * 0.07, h * p[1] + Math.sin(r) * s * 0.07, s * 0.05, 0, 7); g.fill(); }
+              g.fillStyle = "#FFD36B"; g.beginPath(); g.arc(w * p[0], h * p[1], s * 0.04, 0, 7); g.fill();
+            });
+          } else if (deco === "leaf") {
+            g.fillStyle = "rgba(14,58,82,0.25)"; g.beginPath(); g.ellipse(w * 0.2, h * 0.18, s * 0.12, s * 0.05, -0.6, 0, 7); g.fill();
+            g.beginPath(); g.ellipse(w * 0.8, h * 0.86, s * 0.12, s * 0.05, 0.6, 0, 7); g.fill();
+          } else if (deco === "star") {
+            g.fillStyle = "rgba(255,255,255,0.8)"; [[0.15, 0.15], [0.85, 0.2], [0.2, 0.85], [0.8, 0.85]].forEach(function (p) { star(g, w * p[0], h * p[1], s * 0.05); });
+          } else if (deco === "lamp") {
+            g.fillStyle = "#C8742B"; g.beginPath(); g.ellipse(w / 2, h * 0.86, s * 0.14, s * 0.05, 0, 0, Math.PI); g.fill();
+            g.fillStyle = "#FFB627"; g.beginPath(); g.ellipse(w / 2, h * 0.8, s * 0.03, s * 0.06, 0, 0, 7); g.fill();
+          }
+        }
+        function star(g, x, y, r) { g.beginPath(); for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); }
+        function paintPhoto(g, kind, w, h) {
+          var s = Math.min(w, h), sky;
+          if (kind === "kite") {
+            sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#7EC8E8"); sky.addColorStop(1, "#D8F0FA");
+            g.fillStyle = sky; g.fillRect(0, 0, w, h);
+            g.fillStyle = "#E94F37"; g.beginPath(); g.moveTo(w * 0.6, h * 0.15); g.lineTo(w * 0.78, h * 0.35); g.lineTo(w * 0.6, h * 0.58); g.lineTo(w * 0.42, h * 0.35); g.closePath(); g.fill();
+            g.strokeStyle = "#6B4B2A"; g.lineWidth = s * 0.012; g.beginPath(); g.moveTo(w * 0.6, h * 0.58); g.quadraticCurveTo(w * 0.4, h * 0.8, w * 0.2, h); g.stroke();
+            g.fillStyle = "#5FA35A"; g.fillRect(0, h * 0.88, w, h * 0.12);
+          } else if (kind === "sea") {
+            sky = g.createLinearGradient(0, 0, 0, h * 0.6); sky.addColorStop(0, "#F9C58D"); sky.addColorStop(1, "#FCE3C6");
+            g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.6);
+            g.fillStyle = "#F28C38"; g.beginPath(); g.arc(w * 0.5, h * 0.55, s * 0.14, Math.PI, 0); g.fill();
+            g.fillStyle = "#2D7DA8"; g.fillRect(0, h * 0.55, w, h * 0.45);
+            g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = s * 0.015;
+            for (var i = 0; i < 3; i++) { g.beginPath(); g.moveTo(w * 0.15, h * (0.66 + i * 0.1)); g.lineTo(w * 0.85, h * (0.66 + i * 0.1)); g.stroke(); }
+          } else if (kind === "tea") {
+            g.fillStyle = "#E9D5B9"; g.fillRect(0, 0, w, h);
+            g.fillStyle = "#B78A5A"; g.fillRect(0, h * 0.72, w, h * 0.28);
+            g.fillStyle = "#FFFFFF"; g.beginPath(); g.moveTo(w * 0.3, h * 0.42); g.lineTo(w * 0.66, h * 0.42); g.lineTo(w * 0.62, h * 0.72); g.lineTo(w * 0.34, h * 0.72); g.closePath(); g.fill();
+            g.strokeStyle = "#FFFFFF"; g.lineWidth = s * 0.04; g.beginPath(); g.arc(w * 0.68, h * 0.55, s * 0.07, -1.2, 1.2); g.stroke();
+            g.fillStyle = "#9A5B2E"; g.fillRect(w * 0.32, h * 0.44, w * 0.32, h * 0.05);
+            g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = s * 0.02;
+            g.beginPath(); g.moveTo(w * 0.44, h * 0.36); g.quadraticCurveTo(w * 0.4, h * 0.28, w * 0.46, h * 0.2); g.stroke();
+            g.beginPath(); g.moveTo(w * 0.54, h * 0.36); g.quadraticCurveTo(w * 0.5, h * 0.28, w * 0.56, h * 0.2); g.stroke();
+          } else {
+            sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#9ADBF0"); sky.addColorStop(1, "#E3F6FB");
+            g.fillStyle = sky; g.fillRect(0, 0, w, h);
+            g.fillStyle = "#F0566A"; g.beginPath(); g.arc(w * 0.68, h * 0.3, s * 0.1, 0, 7); g.fill();
+            g.fillStyle = "#3C5F70"; g.beginPath(); g.moveTo(-w * 0.05, h); g.lineTo(w * 0.38, h * 0.42); g.lineTo(w * 0.8, h); g.fill();
+            g.fillStyle = "#5FA2B3"; g.beginPath(); g.moveTo(w * 0.45, h); g.lineTo(w * 0.72, h * 0.6); g.lineTo(w * 1.05, h); g.fill();
+          }
+        }
+        function art(key, w, h, cls) {
+          var d = document.createElement("div"); d.className = cls || "tile";
+          var c = document.createElement("canvas"); c.style.cssText = "display:block;width:100%;height:100%"; d.appendChild(c); paintArt(c, key, w, h || w);
+          d.dataset.key = key; return d;
+        }
+
+        /* ---------- The lens: brass ring, dark glass, water and foam. It turns. ---------- */
+        function Lens(size) {
+          this.size = size; this.c = document.createElement("canvas"); this.c.className = "lens";
+          this.c.width = Math.round(size * dpr); this.c.height = Math.round(size * dpr);
+          this.c.style.width = size + "px"; this.c.style.height = size + "px";
+          this.g = this.c.getContext("2d"); this.angle = 0; this.speed = 0; this.target = 0; this.inside = [];
+          this.wave = 0; this.draw();
+        }
+        Lens.prototype.step = function (dt) {
+          // The speed eases toward its target, so a rest slows it within a second.
+          this.speed += (this.target - this.speed) * Math.min(1, dt * 3.2);
+          if (Math.abs(this.speed) < 0.02 && this.target === 0) this.speed = 0;
+          this.angle += this.speed * dt; this.wave += Math.abs(this.speed) * dt;
+          for (var i = this.inside.length - 1; i >= 0; i--) { this.inside[i].life -= dt; if (this.inside[i].life <= 0) this.inside.splice(i, 1); }
+          this.draw();
+        };
+        Lens.prototype.swallow = function (color) {
+          this.inside.push({ color: color, life: 1.4, max: 1.4, a: Math.random() * 6.3, r: 0.25 + Math.random() * 0.35 });
+          if (this.inside.length > 10) this.inside.shift();
+        };
+        Lens.prototype.draw = function () {
+          var g = this.g, s = this.size, r = s / 2;
+          g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, s, s);
+          var ring = g.createRadialGradient(r * 0.7, r * 0.6, r * 0.2, r, r, r);
+          ring.addColorStop(0, "#F7DC8A"); ring.addColorStop(0.6, "#C99A35"); ring.addColorStop(1, "#7A5717");
+          g.fillStyle = ring; g.beginPath(); g.arc(r, r, r, 0, 7); g.fill();
+          var inner = r * 0.8;
+          g.fillStyle = "#1A1A1A"; g.beginPath(); g.arc(r, r, inner + r * 0.04, 0, 7); g.fill();
+          g.save(); g.beginPath(); g.arc(r, r, inner, 0, 7); g.clip();
+          var glass = g.createRadialGradient(r * 0.9, r * 0.8, r * 0.05, r, r, inner);
+          glass.addColorStop(0, "#2F7486"); glass.addColorStop(1, "#0B2731");
+          g.fillStyle = glass; g.fillRect(0, 0, s, s);
+          // What turns with the drum: what went in, and the bubbles.
+          g.save(); g.translate(r, r); g.rotate(this.angle);
+          for (var i = 0; i < this.inside.length; i++) {
+            var it = this.inside[i], k = it.life / it.max;
+            g.save(); g.globalAlpha = Math.min(1, k * 1.5) * 0.9; g.rotate(it.a);
+            g.translate(inner * it.r, 0); g.rotate(this.angle * 0.7 + it.a);
+            g.fillStyle = it.color; var cs = inner * 0.32 * (0.6 + 0.4 * k); g.fillRect(-cs / 2, -cs / 2, cs, cs);
+            g.restore();
+          }
+          g.fillStyle = "rgba(255,255,255,0.35)";
+          for (var b = 0; b < 6; b++) { var ba = b * 1.05; g.beginPath(); g.arc(Math.cos(ba) * inner * 0.55, Math.sin(ba) * inner * 0.55, inner * (0.05 + 0.03 * (b % 3)), 0, 7); g.fill(); }
+          g.restore();
+          // The water stays low, as in a real drum, and its top moves while the drum turns.
+          var level = r + inner * 0.18;
+          g.fillStyle = "rgba(25,150,180,0.85)"; g.beginPath(); g.moveTo(0, s);
+          for (var x = 0; x <= s; x += s / 24) g.lineTo(x, level + Math.sin(x / s * 9 + this.wave * 3) * inner * 0.06 * Math.min(1, Math.abs(this.speed) / 2 + 0.25));
+          g.lineTo(s, s); g.closePath(); g.fill();
+          g.fillStyle = "#FFFFFF";
+          for (var f = 0; f < 9; f++) {
+            var fx = r - inner + (f + 0.5) * (inner * 2 / 9);
+            var fy = level + Math.sin(fx / s * 9 + this.wave * 3) * inner * 0.06 - inner * 0.04;
+            g.beginPath(); g.arc(fx, fy, inner * (0.1 + 0.04 * ((f * 7) % 3)), 0, 7); g.fill();
+          }
+          g.restore();
+          // The glint stays where it is, like light on glass.
+          g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = Math.max(1, r * 0.06); g.lineCap = "round";
+          g.beginPath(); g.arc(r, r, inner * 0.78, Math.PI * 1.1, Math.PI * 1.4); g.stroke();
+        };
+
+        /* ---------- Small helpers ---------- */
+        var running = new Set();
+        var last = 0;
+        function tick(now) {
+          var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+          running.forEach(function (fn) { fn(dt, now); });
+          if (running.size) requestAnimationFrame(tick); else last = 0;
+        }
+        function loop(fn) { if (!running.size) requestAnimationFrame(tick); running.add(fn); }
+        function unloop(fn) { running.delete(fn); }
+        function rel(el, base) {
+          var a = el.getBoundingClientRect(), b = base.getBoundingClientRect();
+          return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+        }
+        function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+        function haptic() { if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} } }
+        function fmt(n) { return Math.round(n).toLocaleString("en-IN"); }
+        function bezier(p0, p1, p2, t) { var u = 1 - t; return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y }; }
+        function colorOf(key) { return ART[key].paper || ({ kite: "#7EC8E8", sea: "#2D7DA8", tea: "#E9D5B9", hills: "#9ADBF0" })[ART[key].photo]; }
+        function onSight(el, show, hide) {
+          if (!("IntersectionObserver" in window)) { show(); return; }
+          new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(); else if (hide) hide(); }); }, { threshold: 0.35 }).observe(el);
+        }
+
+        /* ================= 1. The search ================= */
+        (function () {
+          var screen = document.querySelector("#m1 .screen");
+          var layer = document.getElementById("m1-layer");
+          var place = document.getElementById("m1-lensplace");
+          var lens = new Lens(40); lens.c.style.left = "0"; lens.c.style.top = "0"; place.appendChild(lens.c);
+          var total = 8532, done = 0, t = 0, rest = false, forced = false, spawnDebt = 0, found = 0, nextFind = 0;
+          var fill = document.getElementById("m1-fill"), count = document.getElementById("m1-count");
+          var line = document.getElementById("m1-still"), first = document.getElementById("m1-first");
+          var shelf1 = document.getElementById("m1-shelf1"), shelf2 = document.getElementById("m1-shelf2");
+          var row = document.getElementById("m1-row").children, row1 = document.getElementById("m1-row1").children;
+          var restBtn = document.getElementById("m1-rest");
+          var sighted = false;
+
+          function reset() {
+            done = 0; t = 0; found = 0; nextFind = 40; rest = forced; spawnDebt = 0;
+            Array.prototype.forEach.call(row, function (p) { p.innerHTML = ""; });
+            Array.prototype.forEach.call(row1, function (p) { p.innerHTML = ""; });
+            first.textContent = "What the app finds shows up here.";
+            render();
+          }
+          function render() {
+            fill.style.width = (done / total * 100) + "%";
+            count.textContent = fmt(done) + " of " + fmt(total);
+            var a = Math.round(found * 0.62), b = found - a;
+            shelf1.textContent = fmt(a) + " images, " + fmt(a * 0.45) + " MB";
+            shelf2.textContent = fmt(b) + " images, " + fmt(b * 0.53) + " MB";
+            line.textContent = rest ? "The search goes on once your phone is cool." : "Still looking. You don't have to wait.";
+          }
+          function putFound() {
+            var key = CARDS[found % CARDS.length];
+            var slots = found < 4 ? row : row1; var i = found % 4;
+            if (found < 8 && slots[i]) {
+              var tile = art(key, 56); tile.className = ""; tile.style.cssText = "width:100%;height:100%";
+              slots[i].innerHTML = ""; slots[i].appendChild(tile);
+              if (!still) tile.animate([{ transform: "translateX(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+            }
+            found++;
+            if (found === 4) first.textContent = "4 to look at so far";
+            else if (found > 4) first.textContent = fmt(found) + " to look at so far";
+          }
+          function spawn() {
+            // A little card from the screen above drops into the lens.
+            var key = Math.random() < 0.55 ? CARDS[(Math.random() * CARDS.length) | 0] : PHOTOS[(Math.random() * PHOTOS.length) | 0];
+            var d = art(key, 16, 16, "flyer"); d.style.width = "16px"; d.style.height = "16px"; d.style.borderRadius = "3px";
+            layer.appendChild(d);
+            var L = rel(place, screen);
+            var to = { x: L.x + 12, y: L.y + 12 };
+            var from = { x: L.x + 10 + Math.random() * 180, y: L.y - 70 - Math.random() * 40 };
+            var mid = { x: (from.x + to.x) / 2 - 20, y: from.y - 10 };
+            var frames = [];
+            for (var i = 0; i <= 10; i++) {
+              var q = bezier(from, mid, to, i / 10), sc = 1 - 0.6 * (i / 10);
+              frames.push({ transform: "translate(" + q.x + "px," + q.y + "px) rotate(" + (i * 30) + "deg) scale(" + sc + ")", opacity: i < 2 ? i / 2 : 1 });
+            }
+            var an = d.animate(frames, { duration: 520, easing: "cubic-bezier(.55,0,.8,.6)" });
+            an.onfinish = function () { d.remove(); lens.swallow(colorOf(key)); };
+          }
+          function step(dt) {
+            if (!sighted) return;
+            if (still) { lens.target = 0; lens.speed = 0; lens.draw(); }
+            t += dt;
+            // Now and then the phone warms by itself, to show the rest.
+            if (!forced) rest = (t % 12) > 9;
+            if (!rest && done < total) {
+              var rate = 70 + 45 * Math.sin(t * 0.9) + 20 * Math.sin(t * 2.3); // images a second, as on a mid-range phone
+              done = Math.min(total, done + rate * dt);
+              while (done > nextFind) { putFound(); nextFind += 20 + Math.random() * 40; }
+              if (!still) {
+                lens.target = 1.2 + rate / 30;
+                spawnDebt += Math.min(5, rate / 12) * dt; // at most five a second
+                while (spawnDebt >= 1) { spawnDebt -= 1; spawn(); }
+              }
+            } else {
+              lens.target = 0;
+              if (done >= total) reset();
+            }
+            if (!still) lens.step(dt);
+            render();
+          }
+          restBtn.addEventListener("click", function () {
+            forced = !forced; rest = forced;
+            restBtn.setAttribute("aria-pressed", String(forced));
+            restBtn.textContent = forced ? "Let it cool down" : "Let the phone get warm";
+            render();
+          });
+          document.getElementById("m1-restart").addEventListener("click", reset);
+          reset();
+          onSight(screen, function () { sighted = true; loop(step); }, function () { sighted = false; unloop(step); });
+        })();
+
+        /* ================= 2 and 3: the flight ================= */
+        function fill12(grid, keys, ticks) {
+          grid.innerHTML = "";
+          keys.forEach(function (k) {
+            var tl = art(k, 82); if (ticks) { var tk = document.createElement("span"); tk.className = "tick"; tl.appendChild(tk); }
+            grid.appendChild(tl);
+          });
+        }
+        var KEYS12 = ["gm", "sup", "gn", "bday", "thought", "gmr", "shr", "ny", "diwali", "gm", "sup", "gn"];
+
+        function press(el, ms) { el.classList.add("pressed"); return wait(ms).then(function () { el.classList.remove("pressed"); }); }
+        function showDialog(veil, slow) {
+          veil.style.display = "block";
+          if (!still) { veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 * slow }); veil.firstElementChild.animate([{ transform: "scale(.92)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 * slow, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+        }
+
+        (function () {
+          var screen = document.querySelector("#m2 .screen");
+          var grid = document.getElementById("m2-grid"), review = document.getElementById("m2-review"), doneL = document.getElementById("m2-done");
+          var veil = document.getElementById("m2-veil"), allow = document.getElementById("m2-allow"), move = document.getElementById("m2-move");
+          var layer = document.getElementById("m2-layer"), drawing = document.getElementById("m2-drawing");
+          var slowBtn = document.getElementById("m2-slow"), slow = 1, token = 0;
+          var STAY = ["kite", "sup", "sea", "bday", "hills", "gn", "tea"];
+
+          function setDrawing(clean) {
+            drawing.innerHTML = "";
+            STAY.forEach(function (k) {
+              var tl = art(k, 34); if (clean && CARDS.indexOf(k) >= 0) tl.style.display = "none";
+              if (clean && CARDS.indexOf(k) < 0) { tl.style.width = "52px"; tl.style.height = "52px"; tl.style.margin = "0 3px"; tl.querySelector("canvas").style.width = "100%"; }
+              drawing.appendChild(tl);
+            });
+          }
+          function playDrawing() {
+            // Done's own picture, as it plays today: the cards leave, the photos take their room.
+            Array.prototype.forEach.call(drawing.children, function (tl) {
+              if (CARDS.indexOf(tl.dataset.key) >= 0) {
+                tl.animate([{ opacity: 1, width: "34px", margin: "9px 3px" }, { opacity: 0, width: "0px", margin: "9px 0px" }], { duration: 420 * slow, delay: 150 * slow, easing: "ease-in-out", fill: "forwards" });
+              } else {
+                tl.animate([{ width: "34px", height: "34px", margin: "9px 3px" }, { width: "52px", height: "52px", margin: "0px 3px" }], { duration: 420 * slow, delay: 350 * slow, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+              }
+            });
+          }
+          function reset() {
+            token++; layer.innerHTML = ""; veil.style.display = "none"; doneL.classList.add("hidden"); review.style.opacity = "1"; drawing.style.opacity = "1";
+            fill12(grid, KEYS12, true); setDrawing(false);
+          }
+          function play() {
+            reset(); var my = token;
+            if (still) { review.style.opacity = "0"; doneL.classList.remove("hidden"); setDrawing(true); return; }
+            wait(700 * slow).then(function () { if (my !== token) return; return press(move, 160 * slow); })
+              .then(function () { if (my !== token) return; showDialog(veil, slow); return wait(1000 * slow); })
+              .then(function () { if (my !== token) return; return press(allow, 160 * slow); })
+              .then(function () { if (my !== token) return; veil.style.display = "none"; fly(); });
+          }
+          function fly() {
+            // The moment itself, from the phone's yes: under a second, drawn over Done.
+            var tiles = Array.prototype.slice.call(grid.children);
+            var rects = tiles.map(function (tl) { return rel(tl, screen); });
+            doneL.classList.remove("hidden"); review.style.opacity = "0";
+            var D = rel(drawing, screen);
+            var size = 84, lens = new Lens(size);
+            lens.c.style.left = (D.x + D.w / 2 - size / 2) + "px"; lens.c.style.top = (D.y + D.h / 2 - size / 2) + "px";
+            layer.appendChild(lens.c); drawing.style.opacity = "0";
+            lens.c.animate([{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 160 * slow, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+            lens.target = 9; lens.speed = 4;
+            var spin = function (dt) { lens.step(dt / slow); }; loop(spin);
+            var center = { x: D.x + D.w / 2 - 41, y: D.y + D.h / 2 - 41 };
+            var lastEnd = 0;
+            tiles.forEach(function (tl, i) {
+              var r = rects[i], d = art(tl.dataset.key, 82, 82, "flyer");
+              d.style.width = "82px"; d.style.height = "82px"; layer.appendChild(d);
+              var from = { x: r.x, y: r.y };
+              var mid = { x: (from.x + center.x) / 2 + (from.x < center.x ? -40 : 40), y: Math.min(from.y, center.y) - 40 };
+              var lift = 110, delay = i * 22, dur = 430;
+              var frames = [{ transform: "translate(" + from.x + "px," + from.y + "px) scale(1)", offset: 0 },
+                { transform: "translate(" + from.x + "px," + (from.y - 6) + "px) scale(1.07)", offset: lift / (lift + dur) }];
+              for (var k = 1; k <= 8; k++) {
+                var q = bezier(from, mid, center, k / 8), sc = 0.15 + 0.92 * Math.pow(1 - k / 8, 1.6);
+                frames.push({ transform: "translate(" + q.x + "px," + q.y + "px) rotate(" + (k * 40) + "deg) scale(" + sc + ")", offset: (lift + dur * k / 8) / (lift + dur), opacity: k === 8 ? 0 : 1 });
+              }
+              var an = d.animate(frames, { duration: (lift + dur) * slow, delay: delay * slow, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
+              an.onfinish = function () { d.remove(); lens.swallow(colorOf(tl.dataset.key)); };
+              lastEnd = Math.max(lastEnd, delay + lift + dur);
+            });
+            var my = token;
+            wait(lastEnd * slow).then(function () {
+              if (my !== token) return;
+              lens.c.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(.4)", opacity: 0 }], { duration: 140 * slow, fill: "forwards" });
+              drawing.style.opacity = "1"; playDrawing();
+              return wait(160 * slow);
+            }).then(function () { unloop(spin); lens.c.remove(); });
+          }
+          slowBtn.addEventListener("click", function () { slow = slow === 1 ? 4 : 1; slowBtn.setAttribute("aria-pressed", String(slow > 1)); play(); });
+          document.getElementById("m2-play").addEventListener("click", play);
+          reset();
+          var seen = false; onSight(screen, function () { if (!seen) { seen = true; play(); } });
+          window.__m2 = play;
+        })();
+
+        (function () {
+          var screen = document.querySelector("#m3 .screen");
+          var grid = document.getElementById("m3-grid"), layer = document.getElementById("m3-layer");
+          var veil = document.getElementById("m3-veil"), allow = document.getElementById("m3-allow"), back = document.getElementById("m3-back");
+          var line = document.getElementById("m3-line"), hint = document.getElementById("m3-hint"), buttons = document.getElementById("m3-buttons");
+          var slowBtn = document.getElementById("m3-slow"), slow = 1, token = 0;
+          var KEYS = ["sup", "gn", "gm", "ny", "bday", "diwali", "thought", "gmr", "shr", "gm", "gn", "sup"];
+
+          function reset() {
+            token++; layer.innerHTML = ""; veil.style.display = "none";
+            line.textContent = "12 images are in the bin. Empty it to free 18 MB.";
+            hint.style.display = ""; buttons.style.display = ""; grid.style.visibility = "";
+            fill12(grid, KEYS, false);
+          }
+          function after() {
+            line.textContent = "12 images are back in your gallery.";
+            hint.textContent = "We have nothing in the bin."; hint.style.display = "";
+            buttons.style.display = "none";
+          }
+          function play() {
+            reset(); hint.textContent = "To bring back only some, tap them."; var my = token;
+            if (still) { grid.style.visibility = "hidden"; after(); return; }
+            wait(700 * slow).then(function () { if (my !== token) return; return press(back, 160 * slow); })
+              .then(function () { if (my !== token) return; showDialog(veil, slow); return wait(1000 * slow); })
+              .then(function () { if (my !== token) return; return press(allow, 160 * slow); })
+              .then(function () { if (my !== token) return; veil.style.display = "none"; fly(); });
+          }
+          function fly() {
+            var tiles = Array.prototype.slice.call(grid.children);
+            var rects = tiles.map(function (tl) { return rel(tl, screen); });
+            var G = rel(grid, screen);
+            grid.style.visibility = "hidden"; after(); // The words are there at once.
+            var size = 90, lens = new Lens(size);
+            var cx = G.x + G.w / 2, cy = G.y + G.h / 2;
+            lens.c.style.left = (cx - size / 2) + "px"; lens.c.style.top = (cy - size / 2) + "px"; layer.appendChild(lens.c);
+            lens.c.animate([{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 160 * slow, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+            lens.target = -9; lens.speed = -4;
+            var spin = function (dt) { lens.step(dt / slow); }; loop(spin);
+            var center = { x: cx - 41, y: cy - 41 }, lastEnd = 0;
+            tiles.forEach(function (tl, i) {
+              var r = rects[i], d = art(tl.dataset.key, 82, 82, "flyer");
+              d.style.width = "82px"; d.style.height = "82px"; d.style.opacity = "0"; layer.appendChild(d);
+              // Out of the lens, past the place it had, and up into the gallery.
+              var out = { x: r.x, y: r.y - 20 }, top = { x: r.x + (r.x - center.x) * 0.3, y: -140 };
+              var delay = 80 + i * 22, dur = 620;
+              var frames = [];
+              for (var k = 0; k <= 10; k++) {
+                var f = k / 10, q, sc;
+                if (f <= 0.45) { var u = f / 0.45; q = bezier(center, { x: (center.x + out.x) / 2, y: center.y + 30 }, out, u); sc = 0.15 + 0.92 * u; }
+                else { var v = (f - 0.45) / 0.55; q = bezier(out, { x: out.x, y: out.y - 40 }, top, v); sc = 1.07 - 0.25 * v; }
+                frames.push({ transform: "translate(" + q.x + "px," + q.y + "px) rotate(" + (-(10 - k) * 36) + "deg) scale(" + sc + ")", opacity: k === 0 ? 0 : 1, offset: f });
+              }
+              var an = d.animate(frames, { duration: dur * slow, delay: delay * slow, easing: "cubic-bezier(.3,.6,.5,1)", fill: "forwards" });
+              an.onfinish = function () { d.remove(); };
+              lastEnd = Math.max(lastEnd, delay + dur);
+            });
+            var my = token;
+            wait((lastEnd - 200) * slow).then(function () {
+              if (my !== token) return;
+              lens.c.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(.4)", opacity: 0 }], { duration: 160 * slow, fill: "forwards" });
+              return wait(180 * slow);
+            }).then(function () { unloop(spin); lens.c.remove(); });
+          }
+          slowBtn.addEventListener("click", function () { slow = slow === 1 ? 4 : 1; slowBtn.setAttribute("aria-pressed", String(slow > 1)); play(); });
+          document.getElementById("m3-play").addEventListener("click", play);
+          reset(); hint.textContent = "To bring back only some, tap them.";
+          var seen = false; onSight(screen, function () { if (!seen) { seen = true; play(); } });
+          window.__m3 = play;
+        })();
+
+        /* ================= 4. Take a look, one by one ================= */
+        (function () {
+          var screen = document.getElementById("m4-screen"), area = document.getElementById("m4-area");
+          var layer = document.getElementById("m4-layer"), pager = document.getElementById("m4-pager");
+          var binB = document.getElementById("m4-bin"), keepB = document.getElementById("m4-keep"), undoB = document.getElementById("m4-undo");
+          var ORDER = ["thought", "kite", "gmr", "tea", "ny", "sea"];
+          var place = 0, card = null, history = [], piles = { bin: null, keep: null }, busy = false;
+          var pos = { x: 0, y: 0, r: 0 }, vel = { x: 0, y: 0, r: 0 }, springing = null, drag = null, touched = false;
+
+          ["bin", "keep"].forEach(function (side) {
+            // Each pile sits just above its own button, below the card.
+            var p = document.createElement("div"); p.className = "pile " + side; area.appendChild(p); piles[side] = p;
+          });
+
+          function makeCard() {
+            if (place >= ORDER.length) { pager.textContent = "You have seen them all"; card = null; return; }
+            pager.textContent = (place + 1) + " of " + ORDER.length;
+            var c = art(ORDER[place], 216, 270, "swipe-card");
+            var wb = document.createElement("span"); wb.className = "word bin"; wb.textContent = "Bin";
+            var wk = document.createElement("span"); wk.className = "word keep"; wk.textContent = "Keep";
+            c.appendChild(wb); c.appendChild(wk);
+            area.appendChild(c); card = c; pos = { x: 0, y: 0, r: 0 }; vel = { x: 0, y: 0, r: 0 }; apply();
+            if (!still) c.animate([{ transform: "scale(.94)", opacity: 0.6 }, { transform: "scale(1.015)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
+            c.addEventListener("pointerdown", down);
+          }
+          function apply() {
+            if (!card) return;
+            card.style.transform = "translate(" + pos.x + "px," + pos.y + "px) rotate(" + pos.r + "deg)";
+            var k = drag ? Math.min(1, Math.abs(pos.x) / 80) : 0; // the word shows only under the finger
+            card.querySelector(".word.bin").style.opacity = pos.x < 0 ? k : 0;
+            card.querySelector(".word.keep").style.opacity = pos.x > 0 ? k : 0;
+          }
+          function down(e) {
+            if (busy) return; touched = true; stopSpring();
+            card.setPointerCapture(e.pointerId);
+            var b = card.getBoundingClientRect();
+            drag = { id: e.pointerId, sx: e.clientX - pos.x, sy: e.clientY - pos.y, top: (e.clientY - b.top) < b.height / 2, t: performance.now(), lx: e.clientX, vx: 0 };
+            card.style.cursor = "grabbing";
+            card.addEventListener("pointermove", move); card.addEventListener("pointerup", up); card.addEventListener("pointercancel", up);
+          }
+          function move(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var now = performance.now(), dt = Math.max(1, now - drag.t);
+            drag.vx = 0.7 * drag.vx + 0.3 * ((e.clientX - drag.lx) / dt * 1000); drag.lx = e.clientX; drag.t = now;
+            pos.x = e.clientX - drag.sx; pos.y = (e.clientY - drag.sy) * 0.35;
+            // Held at the top, it swings from the bottom, and the other way round: weight.
+            pos.r = pos.x / 216 * 16 * (drag.top ? 1 : -1);
+            apply();
+          }
+          function up(e) {
+            if (!drag) return;
+            card.removeEventListener("pointermove", move); card.removeEventListener("pointerup", up); card.removeEventListener("pointercancel", up);
+            card.style.cursor = "grab";
+            var vx = drag.vx; drag = null;
+            if (Math.abs(pos.x) > 216 * 0.33 || (Math.abs(vx) > 800 && Math.abs(pos.x) > 20)) decide(pos.x < 0 ? "bin" : "keep", vx);
+            else springBack(vx);
+          }
+          function stopSpring() { if (springing) { unloop(springing); springing = null; } }
+          function springBack(vx) {
+            if (still) { pos = { x: 0, y: 0, r: 0 }; apply(); return; }
+            vel = { x: vx || 0, y: 0, r: 0 };
+            var k = 380, c = 20; // a little under critical damping, so it overshoots once
+            springing = function (dt) {
+              ["x", "y", "r"].forEach(function (a) { var f = -k * pos[a] - c * vel[a]; vel[a] += f * dt; pos[a] += vel[a] * dt; });
+              apply();
+              if (Math.abs(pos.x) < 0.3 && Math.abs(vel.x) < 4 && Math.abs(pos.r) < 0.05) { pos = { x: 0, y: 0, r: 0 }; apply(); stopSpring(); }
+            };
+            loop(springing);
+          }
+          function decide(side, vx) {
+            if (!card || busy) return; busy = true; stopSpring();
+            var c = card, key = c.dataset.key; card = null;
+            place++; history.push({ key: key, side: side });
+            makeCard(); // The next one is there at once; the count says so at once.
+            if (card) area.insertBefore(card, c);
+            var pile = piles[side], P = rel(pile, screen), C = rel(c, screen);
+            var d = art(key, 216, 270, "flyer"); d.style.width = "216px"; d.style.height = "270px"; d.style.borderRadius = "16px";
+            layer.appendChild(d); c.remove();
+            var n = pile.children.length, rot = (n % 2 ? 1 : -1) * (3 + (n * 7) % 5);
+            var sx = C.x + (C.w - 216) / 2, sy = C.y + (C.h - 270) / 2;
+            var to = { x: P.x + 2 - 88, y: P.y + 2 - 115 }; // centre of a 40 px card, from a 216 by 270 one scaled
+            if (still) { land(); return; }
+            var mid = { x: sx + (side === "bin" ? -60 : 60), y: sy - 30 };
+            var frames = [];
+            for (var i = 0; i <= 8; i++) {
+              var q = bezier({ x: sx + pos.x, y: sy + pos.y }, mid, to, i / 8), sc = 1 - (1 - 40 / 216) * (i / 8), scy = 1 - (1 - 40 / 270) * (i / 8);
+              frames.push({ transform: "translate(" + q.x + "px," + q.y + "px) rotate(" + (pos.r + (rot - pos.r) * i / 8 + (side === "bin" ? -1 : 1) * Math.sin(i / 8 * Math.PI) * 12) + "deg) scale(" + sc + "," + scy + ")" });
+            }
+            var an = d.animate(frames, { duration: 360, easing: "cubic-bezier(.3,.1,.3,1)", fill: "forwards" });
+            an.onfinish = land;
+            busy = false;
+            function land() {
+              d.remove();
+              var s = art(key, 40, 40, "flyer"); s.style.transform = "rotate(" + rot + "deg)"; s.style.left = "2px"; s.style.top = (2 - Math.min(n, 4) * 2) + "px";
+              pile.appendChild(s);
+              if (!still) s.animate([{ transform: "rotate(" + rot + "deg) scale(1.12)" }, { transform: "rotate(" + (rot * 0.6) + "deg) scale(.96)", offset: 0.55 }, { transform: "rotate(" + rot + "deg) scale(1)" }], { duration: 240, easing: "ease-out" });
+              haptic(); busy = false;
+            }
+          }
+          function undo() {
+            var h = history.pop(); if (!h || busy) return;
+            var pile = piles[h.side], top = pile.lastElementChild; if (top) top.remove();
+            if (card) card.remove(); place--; makeCard(); if (!still && card) { pos.x = h.side === "bin" ? -160 : 160; pos.r = h.side === "bin" ? -10 : 10; apply(); springBack(0); }
+          }
+          function restart() { stopSpring(); Array.prototype.slice.call(area.querySelectorAll(".swipe-card")).forEach(function (c) { c.remove(); }); piles.bin.innerHTML = ""; piles.keep.innerHTML = ""; history = []; place = 0; busy = false; makeCard(); }
+          binB.addEventListener("click", function () { if (card) { pos.r = -4; decide("bin", 0); } });
+          keepB.addEventListener("click", function () { if (card) { pos.r = 4; decide("keep", 0); } });
+          undoB.addEventListener("click", undo);
+          document.getElementById("m4-restart").addEventListener("click", restart);
+          restart();
+          // If nobody touches it, it shows its weight once: a nudge, and back.
+          onSight(screen, function () {
+            wait(1400).then(function () {
+              if (touched || still || !card || busy) return;
+              var t0 = performance.now(), nudge = function () {
+                var f = (performance.now() - t0) / 520; if (f >= 1 || touched) { unloop(nudge); if (!touched) springBack(0); return; }
+                pos.x = -70 * Math.sin(f * Math.PI / 2); pos.r = pos.x / 216 * 16; apply();
+              };
+              loop(nudge);
+            });
+          });
+        })();
+
+        /* ================= 4b. Shelves with weight ================= */
+        (function () {
+          var body = document.getElementById("m5-body");
+          var SHELVES = [
+            { name: "Good morning and good night", n: 214, mb: 96, keys: ["gm", "sup", "gn", "shr"] },
+            { name: "Festivals", n: 58, mb: 31, keys: ["diwali", "ny", "gmr", "gm"] },
+            { name: "Take a look", n: 9, mb: 4, keys: ["thought", "kite", "tea", "bday"] }
+          ];
+          var shelves = [];
+          SHELVES.forEach(function (s) {
+            var el = document.createElement("div"); el.className = "card shelf";
+            el.innerHTML = '<p class="heading"></p><p class="line"></p><div class="row"></div>';
+            el.querySelector(".heading").textContent = s.name;
+            el.querySelector(".line").textContent = s.n + " images, " + s.mb + " MB  ›";
+            var row = el.querySelector(".row");
+            s.keys.forEach(function (k) { var p = document.createElement("div"); p.className = "place"; var a = art(k, 56); a.className = ""; a.style.cssText = "width:100%;height:100%"; p.appendChild(a); row.appendChild(p); });
+            body.appendChild(el); shelves.push({ el: el, data: s, next: 0 });
+            el.addEventListener("pointerdown", function () {
+              if (still) return;
+              el.style.transition = "transform 90ms ease-out"; el.style.transform = "translateY(2px) scale(.985)";
+            });
+            var release = function () {
+              if (!el.style.transform) return;
+              el.style.transition = ""; el.style.transform = "";
+              if (still) return;
+              el.animate([{ transform: "translateY(2px) scale(.985)" }, { transform: "translateY(-1.5px) scale(1.006)", offset: 0.45 }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+              Array.prototype.forEach.call(row.children, function (p, i) {
+                var r = (i % 2 ? 1 : -1) * (2.5 - i * 0.3);
+                p.animate([{ transform: "none" }, { transform: "rotate(" + r + "deg) translateY(-2px)", offset: 0.35 }, { transform: "rotate(" + (-r * 0.4) + "deg)", offset: 0.7 }, { transform: "none" }], { duration: 420, delay: i * 25, easing: "ease-out" });
+              });
+            };
+            el.addEventListener("pointerup", release); el.addEventListener("pointerleave", release); el.addEventListener("pointercancel", release);
+          });
+          var turn = 0;
+          function more() {
+            var s = shelves[turn % 2]; turn++;
+            s.data.n += 1; s.data.mb += 0.5;
+            s.el.querySelector(".line").textContent = s.data.n + " images, " + Math.round(s.data.mb) + " MB  ›";
+            var row = s.el.querySelector(".row");
+            var pool = turn % 2 ? ["gmr", "sup", "gn", "gm"] : ["diwali", "ny", "bday", "gm"];
+            var p = document.createElement("div"); p.className = "place";
+            var a = art(pool[s.next++ % 4], 56); a.className = ""; a.style.cssText = "width:100%;height:100%"; p.appendChild(a);
+            row.insertBefore(p, row.firstChild); if (row.children.length > 4) row.removeChild(row.lastChild);
+            if (still) return;
+            // It drops into place with a little weight, and the others make room.
+            p.animate([{ transform: "translateY(-26px) rotate(-8deg)", opacity: 0 }, { transform: "translateY(3px) rotate(2deg)", opacity: 1, offset: 0.6 }, { transform: "translateY(-1px) rotate(-0.6deg)", offset: 0.82 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.7,.4,1)" });
+            Array.prototype.forEach.call(row.children, function (q, i) { if (i) q.animate([{ transform: "translateX(-62px)" }, { transform: "translateX(2px)", offset: 0.7 }, { transform: "none" }], { duration: 360, easing: "ease-out" }); });
+          }
+          document.getElementById("m5-more").addEventListener("click", more);
+          var timer = null;
+          onSight(body, function () { if (!timer) timer = setInterval(function () { if (!still) more(); }, 2600); }, function () { clearInterval(timer); timer = null; });
+        })();
+
+        /* ---------- Still, as the app is when a phone asks for less motion ---------- */
+        var stillBtn = document.getElementById("stillAll");
+        function setStill(v) {
+          still = v; stillBtn.setAttribute("aria-pressed", String(v));
+          stillBtn.textContent = v ? "Show them moving" : "Show them still";
+          if (window.__m2) window.__m2(); if (window.__m3) window.__m3();
+        }
+        stillBtn.addEventListener("click", function () { setStill(!still); });
+        if (reduce) {
+          document.getElementById("stillNote").textContent = "Your phone asks for less motion, so this page starts still, as the app will. Tap below to see the moments move.";
+          setStill(true);
+        }
+      })();
+    </script>
+  </body>
+</html>
