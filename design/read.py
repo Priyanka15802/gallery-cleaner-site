@@ -55,7 +55,7 @@ PARTS = [
 QUESTIONS = {
     "hi": [
         ("The bin, where pictures wait for 30 days before they are gone. Does your phone's gallery use another word?", ["binTitle", "reviewMove"], []),
-        ("The word for a group of pictures that belong together. Would your mother know what is meant?", ["scanOpenShelf"], []),
+        ("The word for a group of pictures that belong together. Would your mother know what is meant?", ["reviewEmpty"], []),
         ("The shelf with bills, papers and your own photos, which the app never touches", ["shelfProtected"], ["सुरक्षित रखी तस्वीरें"]),
         ("Touching a picture to choose it", ["reviewHint"], ["छूकर → दबाकर", "छूकर → टैप करके"]),
         ("A button. It keeps one picture for good, and the app never picks it again", ["reviewKeep"], []),
@@ -66,8 +66,8 @@ QUESTIONS = {
         ("Our motto, under the name of the app", ["=taglineHi"], []),
     ],
     "mr": [
-        ("A picture that somebody forwarded", ["scanOpenShelf"], ["इमेज → चित्र", "इमेज → फोटो"]),
-        ("A group of pictures that belong together", ["scanOpenShelf"], ["शेल्फ → कप्पा"]),
+        ("A picture that somebody forwarded", ["reviewTickOne"], ["ही इमेज → हे चित्र", "ही इमेज → हा फोटो"]),
+        ("A group of pictures that belong together", ["reviewEmpty"], ["शेल्फमध्ये → कप्प्यामध्ये"]),
         ("Touching a picture to choose it", ["reviewHint"], ["स्पर्श करून → टॅप करून", "स्पर्श करून → दाबून"]),
         ("The shelf that you should look through yourself, because the app is not sure. Does it sound short with people?", ["shelfNotSure"], ["एकदा पाहून घ्या", "तुम्ही पाहून ठरवा"]),
         ("A button. After it, nothing is chosen any more", ["reviewUntickAll"], ["सगळ्यांची निवड रद्द करा", "सगळ्यांवरची खूण काढा"]),
@@ -81,7 +81,7 @@ QUESTIONS = {
     "gu": [
         ("The bin, where pictures wait for 30 days before they are gone. What does your phone's gallery call it?", ["binTitle", "reviewMove"], ["રિસાઇકલ બિન"]),
         ("Touching a picture to choose it", ["reviewHint"], ["અડકીને → ટચ કરીને", "અડકીને → દબાવીને"]),
-        ("A group of pictures that belong together", ["scanOpenShelf"], ["ખાનું → શેલ્ફ"]),
+        ("A group of pictures that belong together", ["reviewEmpty"], ["ખાનામાં → શેલ્ફમાં"]),
         ("The same picture, saved more than once. Or does કોપી sound like a school notebook?", ["shelfCopies"], ["એકસરખી તસવીરો"]),
         ("What it costs", ["proOnce"], ["પૈસા ફક્ત એક જ વાર ભરવાના.", "એક જ વાર ચુકવણી."]),
         ("1 January. The Gujarati New Year after Diwali is another day", ["@new_year"], []),
@@ -95,7 +95,7 @@ QUESTIONS = {
     ],
     "bn": [
         ("The bin, where pictures wait for 30 days before they are gone. What does your phone's gallery call it?", ["binTitle", "reviewMove"], ["রিসাইকেল বিন"]),
-        ("A group of pictures that belong together", ["scanOpenShelf"], ["তাক → ভাগ"]),
+        ("A group of pictures that belong together", ["reviewEmpty"], ["তাকে → ভাগে"]),
         ("The shelf with quotes and verses. Does বাণী sound too holy?", ["shelfQuotes"], ["ভালো কথা ও শায়েরি", "উক্তি ও শায়েরি"]),
         ("The shelf with bills, papers and your own photos, which the app never touches", ["shelfProtected"], ["যত্নে রাখা ছবি"]),
         ("1 January. Would people think of Poila Baishakh?", ["@new_year"], ["ইংরেজি নববর্ষ"]),
@@ -116,17 +116,17 @@ QUESTIONS = {
         ("A button: keep this picture", ["swipeKeep"], ["வைக்கவும்", "வேண்டும்"]),
         ("The first sentence anybody reads", ["welcomeLine"], ["கேலரி முழுக்க ஃபார்வர்டுகள். வாங்க, சுத்தம் செய்யலாம்."]),
         ("The shelf with quotes and verses", ["shelfQuotes"], ["தத்துவங்கள்", "நல்ல வார்த்தைகள்"]),
-        ("A group of pictures that belong together", ["scanOpenShelf"], ["பிரிவு → வகை"]),
+        ("A group of pictures that belong together", ["reviewEmpty"], ["இந்தப் பிரிவில் → இந்த வகையில்"]),
         ("The shelf with pictures of faith. Is it right for every faith, not only for one?", ["shelfDevotional"], ["இறை வழிபாடு"]),
         ("1 January. Would people think of the Tamil New Year in April?", ["@new_year"], ["ஆங்கிலப் புத்தாண்டு"]),
         ("The end of Navaratri", ["@dussehra"], ["ஆயுத பூஜை", "சரஸ்வதி பூஜை"]),
         ("The word for “app”. Does ஆப்பு make anybody smile for the wrong reason?", ["permissionBlocked"], ["ஆப் → செயலி"]),
     ],
     "te": [
-        ("A picture that somebody forwarded", ["scanOpenShelf"], ["చిత్రాలు → ఫోటోలు", "చిత్రాలు → ఇమేజ్‌లు"]),
+        ("A picture that somebody forwarded", ["spaceChats"], ["చిత్రాలు → ఫోటోలు", "చిత్రాలు → ఇమేజ్‌లు"]),
         ("The bin, where pictures wait for 30 days before they are gone. What does your phone's gallery call it?", ["binTitle"], ["రీసైకిల్ బిన్"]),
         ("The button that moves pictures to the bin. Does it sound like throwing, also for a picture of God?", ["reviewMove"], ["బిన్‌కు పంపండి"]),
-        ("A group of pictures that belong together", ["scanOpenShelf"], ["షెల్ఫ్ → అర"]),
+        ("A group of pictures that belong together", ["reviewEmpty"], ["షెల్ఫ్‌లో → అరలో"]),
         ("The shelf that you should look through yourself, because the app is not sure. Does it sound short with people?", ["shelfNotSure"], ["ఒకసారి చూడండి"]),
         ("The shelf with quotes and verses", ["shelfQuotes"], ["సూక్తులు", "కొటేషన్లు"]),
         ("Why a picture is on the shelf of faith", ["reasonDevotionalText"], ["భక్తి వాక్యాలు", "ప్రార్థన"]),
