@@ -197,11 +197,13 @@
     for (var i = 0; i < total; i++) {
       var isPhoto = photoAt[i] !== undefined;
       var w = isPhoto ? cw * 1.5 : cw;
-      var x = W / 2 + (gauss() * 0.55 + (rnd() - 0.5) * 0.55) * pileW * 0.5;
+      var x = W / 2 + (rnd() - 0.5) * pileW * 0.8 * (0.35 + 0.65 * rnd()) + gauss() * pileW * 0.12;
       x = clamp(x, x0 + w / 2, x0 + pileW - w / 2);
       var c0 = Math.floor((x - w / 2 - x0) / colW), c1 = Math.ceil((x + w / 2 - x0) / colW);
-      var top = 0;
-      for (var c = Math.max(0, c0); c < Math.min(cols, c1); c++) top = Math.max(top, heights[c]);
+      // A card lies on what is under it, on average, so the heap stays low and round.
+      var top = 0, n = 0;
+      for (var c = Math.max(0, c0); c < Math.min(cols, c1); c++) { top += heights[c]; n++; }
+      top = n ? top / n : 0;
       top += thick * (isPhoto ? 1.4 : 1);
       for (c = Math.max(0, c0); c < Math.min(cols, c1); c++) heights[c] = top;
       var t0 = 2.6 * Math.pow(i / total, 0.85) + rnd() * 0.15;
