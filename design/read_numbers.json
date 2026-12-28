@@ -306,5 +306,8 @@
 "howBin": 305,
 "scanBehind": 306,
 "behindChannel": 307,
-"howBehind": 308
+"howBehind": 308,
+"welcomeBack": 309,
+"newSince": 310,
+"shelfNews": 311
 }
