@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Draft 1: The camera that washes · Tidymento</title>
+    <meta name="theme-color" content="#ffc23a" />
+    <link rel="icon" href="../icon-180.png" type="image/png" sizes="180x180" />
+    <link rel="stylesheet" href="preview.css" />
+    <script>
+      // Motion only when the phone does not ask for less of it.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("move");
+    </script>
+    <style>
+      body { background: #fff7e4; }
+      .stage {
+        background:
+          radial-gradient(120% 70% at 50% 42%, #ffd76a 0%, #ffc23a 46%, #f0a320 100%);
+      }
+      .lede .kicker { color: #8a4b12; }
+
+      /* The camera, in layers, so that it has depth when it turns. */
+      .cam-box { position: absolute; left: 50%; top: 46%; width: min(84vw, 400px, 52vh); aspect-ratio: 400 / 340; transform: translate(-50%, -50%); perspective: 900px; }
+      .cam { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(4deg); will-change: transform; }
+      .cam > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .cam svg { overflow: visible; }
+      .depth { left: 5.5%; right: 5.5%; top: 18.2%; bottom: 20%; width: auto; height: auto; border-radius: 12% / 20%; background: linear-gradient(180deg, #6b3a1a, #3b1f0e); }
+      .d1 { transform: translateZ(-5px); } .d2 { transform: translateZ(-10px); } .d3 { transform: translateZ(-15px); }
+      .d4 { transform: translateZ(-20px); } .d5 { transform: translateZ(-25px); background: #2a160a; }
+      .body { transform: translateZ(0); }
+      .lens { transform: translateZ(34px); }
+      .glare { transform: translateZ(38px); pointer-events: none; }
+      .shadow { inset: auto 10% -9% 10%; height: 14%; width: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(90, 45, 0, 0.45), rgba(90, 45, 0, 0)); transform: translateZ(-60px) translateY(10px); }
+
+      /* The photo that comes out of the slot. Out already when nothing moves. */
+      .photo-slot { left: 25%; right: 25%; top: 72%; height: 70%; width: auto; overflow: hidden; transform: translateZ(-2px); }
+      .photo { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1 / 1.16; background: #fffdf6; padding: 7% 7% 20%; border-radius: 3px; box-shadow: 0 8px 18px rgba(80, 40, 0, 0.3); transform: translateY(0); will-change: transform; }
+      .photo svg { display: block; width: 100%; height: auto; }
+      .photo .fog { position: absolute; left: 7%; right: 7%; top: 7%; bottom: 20%; background: #e9eef0; opacity: 0; }
+      html.move .photo { transform: translateY(-104%); }
+
+      /* Forwards that fly into the lens. */
+      .flyers { position: absolute; inset: 0; pointer-events: none; z-index: 2; display: none; }
+      html.move .flyers { display: block; }
+      .card {
+        position: absolute; left: 0; top: 0; width: min(24vw, 112px); aspect-ratio: 1; border-radius: 14px;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4%;
+        padding: 10% 8% 12%; text-align: center; font-weight: 700; line-height: 1.05;
+        font-size: min(4vw, 18px); color: #3a2400; box-shadow: 0 6px 14px rgba(70, 30, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.55); will-change: transform, opacity; opacity: 0;
+      }
+      .card i { flex: 1; width: 70%; background-repeat: no-repeat; background-position: center; background-size: contain; }
+      .card.glitter::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#fff6b0 1px, transparent 1.5px); background-size: 13px 13px, 19px 19px; background-position: 2px 3px, 9px 7px; opacity: 0.7; mix-blend-mode: screen; }
+      .k-sun { background: linear-gradient(#ffe3a8, #f6b96a); }
+      .k-night { background: linear-gradient(#3b3f73, #5a5e95); color: #fff3d6; }
+      .k-flower { background: linear-gradient(#cfeaf6, #9ccfe7); color: #2c2a4a; }
+      .k-tea { background: linear-gradient(#e0eecd, #b9d79f); }
+      .k-rose { background: linear-gradient(#ffd3e1, #f28db0); color: #5a0f2c; }
+      .k-diya { background: linear-gradient(#5a1a4f, #a42d5d); color: #ffe7a1; }
+      .k-gold { background: linear-gradient(#fff0b8, #e6b84a); color: #5a3300; }
+      .k-copy { background: linear-gradient(#cfeaf6, #9ccfe7); }
+      .i-sun { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg stroke='%23f08a12' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20 1v4M20 25v4M6 15H2M38 15h-4M10 5l3 3M30 5l-3 3M10 25l3-3M30 25l-3-3'/%3E%3C/g%3E%3Ccircle cx='20' cy='15' r='7' fill='%23ffb51e'/%3E%3C/svg%3E"); }
+      .i-moon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 12h8M28 18h8' stroke='%23c8cbe8' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='14' r='8' fill='%23f6e7a3'/%3E%3Ccircle cx='17' cy='12' r='1.6' fill='%23d9c57c'/%3E%3Ccircle cx='22' cy='17' r='2' fill='%23d9c57c'/%3E%3C/svg%3E"); }
+      .i-flower { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg fill='%23e23a5a'%3E%3Ccircle cx='20' cy='9' r='5'/%3E%3Ccircle cx='26' cy='15' r='5'/%3E%3Ccircle cx='14' cy='15' r='5'/%3E%3Ccircle cx='20' cy='21' r='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='15' r='4' fill='%23f6b21a'/%3E%3Ccircle cx='6' cy='15' r='4' fill='%23fff'/%3E%3Ccircle cx='34' cy='15' r='4' fill='%23fff'/%3E%3Ccircle cx='6' cy='15' r='1.8' fill='%23f6b21a'/%3E%3Ccircle cx='34' cy='15' r='1.8' fill='%23f6b21a'/%3E%3C/svg%3E"); }
+      .i-tea { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M14 2q-2 3 0 6M20 1q-2 3 0 6M26 2q-2 3 0 6' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 11h20v8a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z' fill='%23b0173f'/%3E%3Cpath d='M29 13h3a4 4 0 0 1 0 8h-3' stroke='%23b0173f' stroke-width='2.6' fill='none'/%3E%3C/svg%3E"); }
+      .i-rose { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 18v11' stroke='%23357a3b' stroke-width='2'/%3E%3Cpath d='M20 24q-7-1-9-6 6 0 9 5' fill='%2349a04f'/%3E%3Ccircle cx='20' cy='11' r='9' fill='%23d81b55'/%3E%3Cpath d='M14 10q6-6 12 0q-6 6-12 0z' fill='%23a40f3d'/%3E%3C/svg%3E"); }
+      .i-diya { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 2q6 7 0 13q-6-6 0-13z' fill='%23ffd23f'/%3E%3Cpath d='M20 7q3 4 0 7q-3-3 0-7z' fill='%23ff8a1e'/%3E%3Cpath d='M5 17h30q-3 11-15 11T5 17z' fill='%23e2742a'/%3E%3Cpath d='M8 19h24' stroke='%23ffd23f' stroke-width='1.5'/%3E%3C/svg%3E"); }
+
+      .stage .hint { position: absolute; left: 0; right: 0; top: 2.5%; text-align: center; font-size: 0.85rem; color: #6a3b00; opacity: 0.8; }
+      html:not(.move) .stage { padding: 1.5rem 0 3.5rem; }
+      html:not(.move) .cam-box { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
+      html:not(.move) .stage .hint { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="draft-bar">
+      <a class="brand" href="../index.html"><img src="../icon-180.png" alt="" width="28" height="28" />Tidymento</a>
+      <span>Draft 1 of 3, for the owner to choose</span>
+    </div>
+
+    <header class="lede">
+      <p class="kicker">Draft 1 · The camera that washes</p>
+      <h1>Clear the forwards. Keep the memories.</h1>
+      <p>Tidymento finds the good mornings, festival cards and repeats that fill your gallery, and moves them to the bin only when you say so.</p>
+      <p class="small">Scroll slowly, and watch the camera wash them out.</p>
+      <p class="quiet-note small">Your phone asks for less movement, so this page stands still.</p>
+    </header>
+
+    <section class="story" aria-label="How Tidymento clears a gallery">
+      <div class="stage" aria-hidden="true">
+        <p class="hint">Keep scrolling</p>
+        <div class="cam-box">
+          <div class="cam" id="cam">
+            <div class="shadow"></div>
+            <div class="depth d5"></div><div class="depth d4"></div><div class="depth d3"></div><div class="depth d2"></div><div class="depth d1"></div>
+            <div class="photo-slot">
+              <div class="photo" id="photo">
+                <svg viewBox="0 0 120 100" role="img">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdee" /><stop offset="0.7" stop-color="#ffe0a8" /><stop offset="1" stop-color="#ffc884" /></linearGradient>
+                    <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" /><stop offset="0.35" stop-color="#ffd25a" stop-opacity="0.85" /><stop offset="1" stop-color="#ffd25a" stop-opacity="0" /></radialGradient>
+                  </defs>
+                  <rect width="120" height="100" fill="url(#sky)" />
+                  <circle cx="78" cy="52" r="30" fill="url(#glow)" id="sunglow" />
+                  <circle cx="78" cy="52" r="10" fill="#ff9e2c" />
+                  <path d="M0 66 Q22 48 44 60 T88 56 T120 60 V100 H0z" fill="#7bb08a" />
+                  <path d="M0 76 Q30 60 58 72 T120 70 V100 H0z" fill="#4f8f6a" />
+                  <path d="M0 86 Q40 76 80 86 T120 84 V100 H0z" fill="#2f6d5a" />
+                  <path d="M18 92 q4-8 8 0M30 94 q3-6 6 0" fill="none" stroke="#1f5446" stroke-width="1.6" />
+                </svg>
+                <div class="fog" id="fog"></div>
+              </div>
+            </div>
+
+            <svg class="body" viewBox="0 0 400 340">
+              <defs>
+                <filter id="grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="3" seed="7" result="n" />
+                  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.21  0 0 0 0 0.08  0 0 0 1.6 -0.55" result="lines" />
+                  <feComposite in="lines" in2="SourceGraphic" operator="in" result="g" />
+                  <feBlend in="g" in2="SourceGraphic" mode="multiply" />
+                </filter>
+                <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0.2">
+                  <stop offset="0" stop-color="#b06a35" /><stop offset="0.45" stop-color="#cf8a4b" /><stop offset="1" stop-color="#a45f2d" />
+                </linearGradient>
+                <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.32" /><stop offset="0.25" stop-color="#fff" stop-opacity="0" /><stop offset="0.8" stop-color="#3a1a05" stop-opacity="0" /><stop offset="1" stop-color="#3a1a05" stop-opacity="0.35" />
+                </linearGradient>
+                <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3a1c" /><stop offset="1" stop-color="#3a1d0b" /></linearGradient>
+                <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a463c" /><stop offset="1" stop-color="#2c211c" /></linearGradient>
+                <radialGradient id="brass" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff3b8" /><stop offset="0.45" stop-color="#d9a634" /><stop offset="1" stop-color="#7a4f0c" /></radialGradient>
+                <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1d6" /><stop offset="1" stop-color="#e8d7ae" /></linearGradient>
+                <clipPath id="bodyClip"><rect x="22" y="62" width="356" height="210" rx="44" /></clipPath>
+                <filter id="soft"><feGaussianBlur stdDeviation="6" /></filter>
+              </defs>
+              <rect x="148" y="26" width="104" height="50" rx="13" fill="url(#top)" />
+              <rect x="156" y="31" width="88" height="6" rx="3" fill="#fff" opacity="0.18" />
+              <rect x="22" y="62" width="356" height="210" rx="44" fill="url(#wood)" filter="url(#grain)" />
+              <g clip-path="url(#bodyClip)">
+                <rect x="22" y="226" width="356" height="50" fill="url(#band)" />
+                <rect x="22" y="226" width="356" height="2" fill="#fff" opacity="0.15" />
+                <rect x="22" y="62" width="356" height="210" fill="url(#shade)" />
+                <circle cx="200" cy="168" r="112" fill="#3a1a05" opacity="0.35" filter="url(#soft)" />
+              </g>
+              <rect x="23.5" y="63.5" width="353" height="207" rx="42.5" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="2" />
+              <rect x="120" y="248" width="160" height="7" rx="3.5" fill="#160a03" />
+              <rect x="62" y="90" width="74" height="38" rx="10" fill="url(#cream)" />
+              <rect x="66" y="93" width="66" height="7" rx="3.5" fill="#fff" opacity="0.6" />
+              <circle cx="342" cy="102" r="18" fill="#5a3a10" />
+              <circle cx="342" cy="100" r="16" fill="url(#brass)" />
+              <ellipse cx="337" cy="94" rx="5" ry="3" fill="#fff" opacity="0.7" />
+            </svg>
+
+            <svg class="lens" viewBox="0 0 400 340">
+              <defs>
+                <radialGradient id="ring" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#fff2b0" /><stop offset="0.4" stop-color="#e0ad3c" /><stop offset="0.8" stop-color="#9a6516" /><stop offset="1" stop-color="#6a420a" /></radialGradient>
+                <linearGradient id="ring2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a0" /><stop offset="0.5" stop-color="#b98320" /><stop offset="1" stop-color="#6e450b" /></linearGradient>
+                <radialGradient id="glass" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#2f5a6e" /><stop offset="1" stop-color="#0c1f2a" /></radialGradient>
+                <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3e0" /><stop offset="1" stop-color="#0f6f93" /></linearGradient>
+                <clipPath id="glassClip"><circle cx="200" cy="166" r="76" /></clipPath>
+              </defs>
+              <circle cx="200" cy="166" r="106" fill="#6a420a" />
+              <circle cx="200" cy="165" r="104" fill="url(#ring)" />
+              <circle cx="200" cy="166" r="95" fill="url(#ring2)" />
+              <circle cx="200" cy="166" r="86" fill="#17252e" />
+              <circle cx="200" cy="166" r="76" fill="url(#glass)" />
+              <g clip-path="url(#glassClip)">
+                <g id="inside" transform="translate(200 166)">
+                  <g id="tumble"></g>
+                  <g id="slosh">
+                    <path id="waterPath" fill="url(#water)" d="M-90 20 H90 V100 H-90z" />
+                    <path id="surface" fill="none" stroke="#bff1ff" stroke-width="2" stroke-opacity="0.7" d="M-90 20 H90" />
+                    <g id="foam" fill="#fff"></g>
+                  </g>
+                  <g id="swirl" fill="none" stroke="#e8fbff" stroke-linecap="round" stroke-opacity="0.28" stroke-width="3">
+                    <path d="M0 0 m-58 0 a58 58 0 0 1 58 -58" />
+                    <path d="M0 0 m58 0 a58 58 0 0 1 -58 58" />
+                    <path d="M0 0 m-36 14 a38 38 0 0 1 30 -48" stroke-width="2" />
+                    <path d="M0 0 m36 -14 a38 38 0 0 1 -30 48" stroke-width="2" />
+                  </g>
+                  <g id="bubbles" fill="none" stroke="#e8fbff" stroke-width="1.6"></g>
+                </g>
+              </g>
+              <circle cx="200" cy="166" r="76" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="5" />
+            </svg>
+            <svg class="glare" viewBox="0 0 400 340">
+              <path d="M150 128 A62 62 0 0 1 232 104" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="236" cy="206" rx="9" ry="5" fill="#fff" opacity="0.25" transform="rotate(-30 236 206)" />
+            </svg>
+          </div>
+        </div>
+        <div class="flyers" id="flyers"></div>
+      </div>
+
+      <div class="beats">
+        <div class="beat"><div><h2>A full gallery, every morning</h2><p>Good mornings, festival wishes and the same card ten times over. The love is real. The space on the phone is not endless.</p></div></div>
+        <div class="beat"><div><h2>Tidymento looks at them on your phone</h2><p>Your photos are looked at on your phone and are never sent to us. The forwards are put aside for you to check.</p></div></div>
+        <div class="beat"><div><h2>You decide what goes</h2><p>Nothing moves until you say so. Images go to your phone’s own bin, and you can bring them back for 30 days.</p></div></div>
+        <div class="beat"><div><h2>What comes out is yours</h2><p>Camera photos, real photos with a face, documents and bills are kept aside. Your own photos stay where they are.</p></div></div>
+      </div>
+    </section>
+
+    <section class="after">
+      <h2>The other drafts</h2>
+      <ul class="drafts">
+        <li><a href="washes.html" aria-current="page">1 · The camera that washes</a></li>
+        <li><a href="tidies.html">2 · The pile that tidies itself</a></li>
+        <li><a href="morning.html">3 · One morning, one phone</a></li>
+      </ul>
+      <p class="small">A draft for choosing. The pictures are drawn by the page’s own code, and nothing comes from another server.</p>
+    </section>
+    <script src="washes.js" defer></script>
+  </body>
+</html>

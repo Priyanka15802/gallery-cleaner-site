@@ -281,7 +281,7 @@ def main():
     if gaps and not trial:
         stop("These pages still have a marked gap (class=\"blank\"): " + ", ".join(gaps))
     for name, page in result.items():
-        hidden = name in HIDDEN or name.startswith("read/")
+        hidden = name in HIDDEN or name.startswith(("read/", "preview/"))
         if ('content="noindex"' in page) != hidden:
             stop(f"{name}: {'has lost its' if hidden else 'still has a'} noindex.")
 
