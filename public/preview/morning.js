@@ -10,7 +10,7 @@
   var phone = $("phone"), ui = $("ui"), lock = $("lock"), shelves = $("shelves"), review = $("review"), done = $("done");
   var notesBox = $("notes"), sheet = $("sheet"), scrim = $("scrim"), tap = $("tap"), clock = $("clock");
   var dawn = $("dawn"), day = $("day"), fill = $("fill"), pct = $("pct"), lockTime = $("lockTime");
-  var msgBin = $("msgBin"), msgFree = $("msgFree");
+  var msgBin = $("msgBin"), msgFree = $("msgFree"), freeBtn = $("freeBtn");
   var stTimes = [$("stTime"), $("stTime2"), $("stTime3"), $("stTime4")];
   var gridTiles = Array.prototype.slice.call($("grid").children);
 
@@ -174,6 +174,7 @@
     var freed = p >= 0.82;
     set(msgBin, "mb", "display", freed ? "none" : "block");
     set(msgFree, "mf", "display", freed ? "block" : "none");
+    set(freeBtn, "fb", "display", freed ? "none" : "block");
 
     // The finger.
     var best = 0, tx = 0, ty = 0;

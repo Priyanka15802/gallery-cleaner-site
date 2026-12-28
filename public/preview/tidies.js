@@ -190,14 +190,14 @@
     var cols = 80, pileW = Math.min(W * 0.86, 560), x0 = W / 2 - pileW / 2, colW = pileW / cols;
     var heights = new Float32Array(cols);
     var tableY = H * (TABLE_Y + 0.11);
-    var thick = Math.max(0.9, cw * 0.028);
+    var thick = Math.max(0.28, cw * 0.009);
     var total = N + PHOTOS, photoAt = {};
     for (var p = 0; p < PHOTOS; p++) photoAt[Math.floor(80 + p * (total - 160) / PHOTOS + rnd() * 30)] = p;
     var perShelf = [0, 0, 0, 0];
     for (var i = 0; i < total; i++) {
       var isPhoto = photoAt[i] !== undefined;
       var w = isPhoto ? cw * 1.5 : cw;
-      var x = W / 2 + gauss() * pileW * 0.42;
+      var x = W / 2 + (gauss() * 0.55 + (rnd() - 0.5) * 0.55) * pileW * 0.5;
       x = clamp(x, x0 + w / 2, x0 + pileW - w / 2);
       var c0 = Math.floor((x - w / 2 - x0) / colW), c1 = Math.ceil((x + w / 2 - x0) / colW);
       var top = 0;
@@ -230,11 +230,11 @@
     var bucket = [[], [], [], []];
     byTop.forEach(function (c) { bucket[c.shelf].push(c); });
     bucket.forEach(function (list) { list.forEach(function (c, j) { c.slot = j; }); });
-    // Shelf places: five piles on each shelf, lying flat.
+    // Shelf places: six piles on each shelf, lying flat.
     cards.forEach(function (c) {
-      var pile = c.slot % 5, level = Math.floor(c.slot / 5);
-      var px = W * (0.14 + pile * 0.18) + Math.sin(c.slot * 12.9) * cw * 0.12;
-      c.tx = px; c.ty = H * SHELF_Y[c.shelf] - level * Math.min(thick * 0.6, H * 0.0008) - ch * 0.22;
+      var pile = c.slot % 6, level = Math.floor(c.slot / 6);
+      var px = W * (0.12 + pile * 0.152) + Math.sin(c.slot * 12.9) * cw * 0.1;
+      c.tx = px; c.ty = H * SHELF_Y[c.shelf] - level * Math.min(0.55, H * 0.0006) - ch * 0.22;
       c.trot = Math.sin(c.slot * 7.7) * 0.08;
     });
     // Photos end in a loose row at the front of the table.
@@ -267,7 +267,7 @@
   function frame(now) {
     var r = stage.getBoundingClientRect();
     var visible = r.bottom > 0 && r.top < innerHeight;
-    if (!started && r.top < innerHeight * 0.55) { started = true; startTime = now; }
+    if (!started && r.top < innerHeight * 0.12) { started = true; startTime = now; }
     var t = started ? (now - startTime) / 1000 : -1;
     var p = clamp((scrollY - top0) / span, 0, 1);
     var sortP = seg(p, 0.12, 0.72);
