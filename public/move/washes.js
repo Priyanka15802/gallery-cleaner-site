@@ -17,9 +17,11 @@
   var waterPath = $("waterPath"), surface = $("surface"), foamG = $("foam"), slosh = $("slosh");
   var swirl = $("swirl"), bubblesG = $("bubbles"), tumble = $("tumble"), sunglow = $("sunglow"), airy = $("airy");
 
+  // A New Year card, not a festival of one faith: no religious sign goes into the wash.
+  var NEW_YEAR = document.documentElement.lang === "hi" ? "नया साल मुबारक" : "Happy New Year";
   var kinds = [
     ["k-sun", "i-sun", "Good Morning"], ["k-night", "i-moon", "Good Night"], ["k-flower", "i-flower", "सुप्रभात"],
-    ["k-tea", "i-tea", "Good Morning"], ["k-rose glitter", "i-rose", "Have a blessed day"], ["k-diya glitter", "i-diya", "Happy Diwali"],
+    ["k-tea", "i-tea", "Good Morning"], ["k-rose glitter", "i-rose", "Have a blessed day"], ["k-ny glitter", "i-fire", NEW_YEAR],
     ["k-gold glitter", "i-flower", "शुभ प्रभात"], ["k-copy", "i-tea", "Good Morning"], ["k-sun", "i-sun", "सुप्रभात"],
     ["k-night", "i-moon", "शुभ रात्रि"], ["k-rose", "i-rose", "Good Morning"], ["k-tea", "i-tea", "Good Morning"]
   ];
