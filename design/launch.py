@@ -269,7 +269,7 @@ def main():
                 change(name, re.compile(r'(?<=</nav>\n)        <p class="note">.*?</p>\n(?=      </div>\n    </footer>)'),
                        re.search(r'</nav>\n(        <p class="note">.*?</p>\n)      </div>\n    </footer>', new[name])[1]
                        + f'        <p class="note">{legal}</p>\n')
-            if name not in HIDDEN:  # gone already when the owner's name came first
+            if name not in HIDDEN:
                 new[name] = re.sub(r' *<!-- [^\n]*-->\n *<meta name="robots" content="noindex" />\n', "", new[name])
         change("sitemap.xml", "</urlset>", f"  <url><loc>{SITE}{folder}press.html</loc></url>\n</urlset>")
     if not before:

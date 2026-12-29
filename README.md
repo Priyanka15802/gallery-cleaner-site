@@ -7,13 +7,9 @@ Read what it prints, then commit and push. `--try FOLDER` at the end does it in 
 
 - English pages are in `public/`, and their Hindi twins have the same file names in `public/hi/`. Change both together.
 - Colours are named at the top of `public/site.css`.
-- Search for `class="blank"` to find what the owner still has to fill in: a name on Privacy, Terms and `press.html`, and the link for joining on `testers.html`. The two do not wait for each other. In the same change as the name, take `noindex` off, so that search engines can list the site:
-
-  ```
-  perl -0pi -e 's/ *<!-- Remove this line and the next.*\n.*\n//' public/*.html public/hi/*.html
-  ```
-
-  After that only `404.html`, the two `samples.html` and the two `testers.html` say `noindex`, and they keep it. The two `press.html` say it until the launch.
+- Search for `class="blank"` to find what is still missing: only the link for joining, on `testers.html`.
+- The owner's name, Nitin Vijay Pandit (नितिन विजय पंडित), is on Privacy, Terms, Support and `press.html`, and in the copyright line at the foot of every page. It comes from `ownerName` and `ownerNameHindi` in `brand/brand.json` in the `gallery-cleaner` repository.
+- Every page says `noindex` until the day of the launch, so that search engines do not list the site early. `design/launch.py` takes it off. After that only `404.html`, the two `samples.html` and the two `testers.html` keep it.
 - `public/sitemap.xml` lists the pages for search engines. A new page needs its two addresses there, and the three `hreflang` lines in its `<head>`: English, Hindi and `x-default`, always as full addresses. `public/robots.txt` lets every page be read, because a search engine that may not open a page never sees its `noindex`.
 - On both `questions.html` pages, the `itemprop` marks tell search engines what is a question and what is its answer. Copy the whole block of a question to add one.
 - English pages do not load the Hindi font, which is 250 KB. Their few Hindi words use the phone's own letters. `Stand-in` in `site.css` keeps the text from jumping while Anek loads.
