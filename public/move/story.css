@@ -119,14 +119,15 @@ html:not(.move) .cam-box { top: 42%; }
 
 /* A phone held sideways: little height, so smaller words in a wider column. */
 @media (min-aspect-ratio: 5/4) and (max-height: 540px) {
-  .cap { width: 42vw; }
   .cap h1 { font-size: clamp(1.6rem, 8.5vh, 2.6rem); }
   .cap h2 { font-size: clamp(1.4rem, 7.5vh, 2.2rem); }
   .cap:lang(hi) h1 { font-size: clamp(1.5rem, 7.8vh, 2.4rem); }
   .cap:lang(hi) h2 { font-size: clamp(1.3rem, 7vh, 2rem); }
   .cap p { font-size: 0.95rem; margin-top: 0.4rem; }
   .stage .status, .stage .get p { font-size: 0.88rem; padding: 0.45rem 0.7rem; margin-top: 0.6rem; }
-  .cam-box { width: min(28vw, 62vh); }
+  .cap { width: 38vw; }
+  .cam-box, .halo { left: 73%; }
+  .cam-box { width: min(24vw, 56vh); }
 }
 /* A very small phone: the first words stay above the camera. */
 @media (max-aspect-ratio: 5/4) and (max-height: 640px) {
