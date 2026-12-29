@@ -1,0 +1,118 @@
+/* C41, the first page: the story of the camera that washes the gallery, in English and Hindi.
+   Drawn by our own code only. The letters come from site.css. */
+
+/* The story: a tall section, and inside it one stage that stays on the screen. */
+.story { position: relative; height: 760vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+
+/* The words: one place on the stage, one chapter at a time. */
+.caps { position: absolute; z-index: 6; left: 0; right: 0; top: 0; padding: max(5.5vh, 1.6rem) 1.4rem 0; pointer-events: none; }
+.cap { position: absolute; left: 1.4rem; right: 1.4rem; top: max(4.5vh, 1.3rem); max-width: 30rem; }
+.cap h1, .cap h2 { margin: 0; font-weight: 750; letter-spacing: -0.015em; line-height: 1.02; text-wrap: balance; }
+.cap h1 { font-size: clamp(2.3rem, 10.5vw, 4.4rem); }
+.cap h2 { font-size: clamp(1.9rem, 8.4vw, 3.3rem); }
+.cap p { margin: 0.6rem 0 0; font-size: clamp(1rem, 4.1vw, 1.2rem); line-height: 1.45; max-width: 26rem; opacity: 0.85; }
+/* Devanagari needs room above and below the line, or its marks are cut by the word's window. */
+.cap:lang(hi) h1, .cap:lang(hi) h2 { line-height: 1.32; letter-spacing: 0; font-weight: 700; }
+.cap:lang(hi) h1 { font-size: clamp(2rem, 9.4vw, 3.8rem); }
+.cap:lang(hi) h2 { font-size: clamp(1.7rem, 7.6vw, 3rem); }
+.cap:lang(hi) p { line-height: 1.7; }
+/* Each word in its own window: it slides up into view from below the line. */
+.cap .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.02em 0.12em; margin: -0.06em -0.02em -0.12em; }
+.cap:lang(hi) .m { padding: 0.12em 0.03em 0.2em; margin: -0.12em -0.03em -0.2em; }
+.cap .w { display: inline-block; will-change: transform; transform: translate3d(0, 108%, 0); }
+.cap:first-child .w { transform: none; }
+/* The line on the app (on the day of the launch, Google's button) is kept whole and can be tapped. */
+.cap .keep { pointer-events: auto; will-change: opacity, transform; }
+.stage .status { background: rgba(255, 255, 255, 0.6); color: #3a1d00; margin-top: 1rem; font-size: 1rem; line-height: 1.45; opacity: 1; }
+.stage .get p { opacity: 1; font-size: 0.95rem; }
+.stage a { color: #6a2f00; }
+
+/* A thin line on the right that fills as the story goes on. */
+.rail { position: absolute; z-index: 7; right: 0.85rem; top: 34%; height: 32%; width: 3px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1px rgba(58, 29, 0, 0.18); }
+.rail b { position: absolute; inset: 0; border-radius: inherit; background: currentColor; transform-origin: 50% 0; transform: scaleY(0); }
+
+/* Wide screens: words on the left, the scene on the right. */
+@media (min-aspect-ratio: 5/4) {
+  .caps, .cap { top: 50% !important; }
+  .cap { left: max(6vw, calc((100vw - 68rem) / 2 + 1.25rem)); right: auto; width: 34vw; max-width: 30rem; transform: translateY(-50%); }
+}
+
+/* Without JavaScript, or with animations switched off, everything stands still:
+   the words come first, then a picture of the end. */
+html:not(.move) .story { height: auto; }
+html:not(.move) .stage { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column-reverse; }
+html:not(.move) .scene { position: relative; height: 62vh; height: 62svh; }
+html:not(.move) .caps { position: relative; padding: 2rem 0 0.5rem; max-width: 68rem; margin: 0 auto; width: 100%; }
+html:not(.move) .cap { position: relative; left: auto; right: auto; top: auto !important; transform: none; width: auto; margin: 0 1.25rem 1.6rem; }
+html:not(.move) .cap .w { transform: none; }
+html:not(.move) .cap + .cap h2 { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+html.move .cap { visibility: hidden; }
+html.move .cap:first-child { visibility: visible; }
+
+/* The camera and the forwards. */
+/* The camera, in layers, so that it has depth when it turns. */
+.cam-box { position: absolute; left: 50%; top: 40%; width: min(84vw, 400px, 52vh); aspect-ratio: 400 / 340; transform: translate(-50%, -50%); perspective: 900px; }
+.cam { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(4deg); will-change: transform; }
+.cam > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cam svg { overflow: visible; }
+.depth { left: 5.5%; right: 5.5%; top: 18.2%; bottom: 20%; width: auto; height: auto; border-radius: 12% / 20%; background: linear-gradient(180deg, #6b3a1a, #3b1f0e); }
+.d1 { transform: translateZ(-5px); } .d2 { transform: translateZ(-10px); } .d3 { transform: translateZ(-15px); }
+.d4 { transform: translateZ(-20px); } .d5 { transform: translateZ(-25px); background: #2a160a; }
+.lens { transform: translateZ(34px); }
+.glare { transform: translateZ(38px); pointer-events: none; }
+.shadow { inset: auto 10% -9% 10%; height: 14%; width: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(90, 45, 0, 0.45), rgba(90, 45, 0, 0)); transform: translateZ(-60px) translateY(10px); }
+
+/* The photo that comes out of the slot. Out already when nothing moves. */
+.photo-slot { left: 25%; right: 25%; top: 72%; height: 70%; width: auto; overflow: hidden; transform: translateZ(-2px); }
+.photo { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1 / 1.16; background: #fffdf6; padding: 7% 7% 20%; border-radius: 3px; box-shadow: 0 8px 18px rgba(80, 40, 0, 0.3); transform: translateY(0); will-change: transform; }
+.photo svg { display: block; width: 100%; height: auto; }
+.photo .fog { position: absolute; left: 7%; right: 7%; top: 7%; bottom: 20%; background: #e9eef0; opacity: 0; }
+html.move .photo { transform: translateY(-104%); }
+
+/* Forwards that fly into the lens. */
+.flyers { position: absolute; inset: 0; pointer-events: none; z-index: 2; display: none; }
+html.move .flyers { display: block; }
+.card {
+  position: absolute; left: 0; top: 0; width: min(24vw, 112px); aspect-ratio: 1; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4%;
+  padding: 10% 8% 12%; text-align: center; font-weight: 700; line-height: 1.05;
+  font-size: min(4vw, 18px); color: #3a2400; box-shadow: 0 6px 14px rgba(70, 30, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.55); will-change: transform, opacity; opacity: 0;
+}
+.card i { flex: 1; width: 70%; background-repeat: no-repeat; background-position: center; background-size: contain; }
+.card.glitter::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#fff6b0 1px, transparent 1.5px); background-size: 13px 13px, 19px 19px; background-position: 2px 3px, 9px 7px; opacity: 0.7; mix-blend-mode: screen; }
+.k-sun { background: linear-gradient(#ffe3a8, #f6b96a); }
+.k-night { background: linear-gradient(#3b3f73, #5a5e95); color: #fff3d6; }
+.k-flower { background: linear-gradient(#cfeaf6, #9ccfe7); color: #2c2a4a; }
+.k-tea { background: linear-gradient(#e0eecd, #b9d79f); }
+.k-rose { background: linear-gradient(#ffd3e1, #f28db0); color: #5a0f2c; }
+.k-diya { background: linear-gradient(#5a1a4f, #a42d5d); color: #ffe7a1; }
+.k-gold { background: linear-gradient(#fff0b8, #e6b84a); color: #5a3300; }
+.k-copy { background: linear-gradient(#cfeaf6, #9ccfe7); }
+.i-sun { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg stroke='%23f08a12' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20 1v4M20 25v4M6 15H2M38 15h-4M10 5l3 3M30 5l-3 3M10 25l3-3M30 25l-3-3'/%3E%3C/g%3E%3Ccircle cx='20' cy='15' r='7' fill='%23ffb51e'/%3E%3C/svg%3E"); }
+.i-moon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 12h8M28 18h8' stroke='%23c8cbe8' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='14' r='8' fill='%23f6e7a3'/%3E%3Ccircle cx='17' cy='12' r='1.6' fill='%23d9c57c'/%3E%3Ccircle cx='22' cy='17' r='2' fill='%23d9c57c'/%3E%3C/svg%3E"); }
+.i-flower { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg fill='%23e23a5a'%3E%3Ccircle cx='20' cy='9' r='5'/%3E%3Ccircle cx='26' cy='15' r='5'/%3E%3Ccircle cx='14' cy='15' r='5'/%3E%3Ccircle cx='20' cy='21' r='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='15' r='4' fill='%23f6b21a'/%3E%3Ccircle cx='6' cy='15' r='4' fill='%23fff'/%3E%3Ccircle cx='34' cy='15' r='4' fill='%23fff'/%3E%3Ccircle cx='6' cy='15' r='1.8' fill='%23f6b21a'/%3E%3Ccircle cx='34' cy='15' r='1.8' fill='%23f6b21a'/%3E%3C/svg%3E"); }
+.i-tea { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M14 2q-2 3 0 6M20 1q-2 3 0 6M26 2q-2 3 0 6' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 11h20v8a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z' fill='%23b0173f'/%3E%3Cpath d='M29 13h3a4 4 0 0 1 0 8h-3' stroke='%23b0173f' stroke-width='2.6' fill='none'/%3E%3C/svg%3E"); }
+.i-rose { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 18v11' stroke='%23357a3b' stroke-width='2'/%3E%3Cpath d='M20 24q-7-1-9-6 6 0 9 5' fill='%2349a04f'/%3E%3Ccircle cx='20' cy='11' r='9' fill='%23d81b55'/%3E%3Cpath d='M14 10q6-6 12 0q-6 6-12 0z' fill='%23a40f3d'/%3E%3C/svg%3E"); }
+.i-diya { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 2q6 7 0 13q-6-6 0-13z' fill='%23ffd23f'/%3E%3Cpath d='M20 7q3 4 0 7q-3-3 0-7z' fill='%23ff8a1e'/%3E%3Cpath d='M5 17h30q-3 11-15 11T5 17z' fill='%23e2742a'/%3E%3Cpath d='M8 19h24' stroke='%23ffd23f' stroke-width='1.5'/%3E%3C/svg%3E"); }
+
+/* The stage. */
+.stage { background: radial-gradient(130% 75% at 50% 62%, #ffd96e 0%, #ffc23a 45%, #f2a21c 100%); color: #3a1d00; }
+.halo { position: absolute; left: 50%; top: 62%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 250, 220, 0.75), rgba(255, 250, 220, 0)); opacity: 0; pointer-events: none; }
+.cam-box { top: 63%; width: min(74vw, 360px, 40svh); }
+.card { width: min(14vw, 62px); height: auto; aspect-ratio: 4 / 5; padding: 6px 4px 7px; font-size: min(2.3vw, 10.5px); border-radius: 10px; overflow: hidden; backface-visibility: hidden; }
+.airy { position: absolute; inset: 0; pointer-events: none; display: none; }
+html.move .airy { display: block; }
+.airy i { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.55); background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 60%); will-change: transform; }
+.whiteout { position: absolute; inset: 0; background: #fffbe8; opacity: 0; pointer-events: none; z-index: 5; }
+.flash { position: absolute; left: 50%; top: 48.8%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0.6); border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.9); opacity: 0; pointer-events: none; }
+@media (min-aspect-ratio: 5/4) {
+  .cam-box, .halo { left: 70%; top: 52%; }
+  .cam-box { width: min(30vw, 420px, 50vh); }
+}
+html:not(.move) .cam-box { top: 42%; }
+
+/* Below the story, the page goes on as before. */
+.intro { font-size: 1.3rem; color: var(--text-muted); max-width: 40rem; margin-top: 2.5rem; }
