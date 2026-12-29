@@ -26,6 +26,10 @@
     <link rel="icon" href="../icon-180.png" type="image/png" sizes="180x180" />
     <link rel="apple-touch-icon" href="../icon-180.png" />
     <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="../move/story.css?v=1" />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("move");
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">सीधे लेख पर जाएँ</a>
@@ -41,31 +45,133 @@
         </nav>
       </div>
     </header>
-    <main id="main" class="wrap">
-<section class="hero">
-        <div>
-          <h1>फ़ॉरवर्ड साफ़, यादें पास।</h1>
-          <p class="lead">हर उस देसी फ़ैमिली ग्रुप के लिए, जिसका दिन “सुप्रभात” से शुरू होता है। टाइडीमेंटो आपकी गैलरी में भरे सुप्रभात के कार्ड, त्योहार की शुभकामनाएँ और एक जैसी कॉपी ढूँढता है, बताता है कि हर तस्वीर क्यों चुनी, और आपके कहने पर ही उन्हें बिन में डालता है।</p>
-          <p class="status">ऐप अभी बन रहा है, एंड्रॉइड और आईफ़ोन दोनों के लिए। अभी इसे डाउनलोड नहीं किया जा सकता।</p>
-        </div>
-        <figure class="gallery">
-          <div class="tiles" aria-hidden="true">
-          <div class="tile forward f1" lang="en">Good Morning</div>
-          <div class="tile"><svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#9cd3ee" d="M0 0h60v60H0z"/><path fill="#c9836a" d="M0 46h60v14H0z"/><path fill="#d6264f" d="m38 8 10 10-10 12-10-12z"/><path fill="none" stroke="#33434f" d="M38 30q-4 8-18 11"/><circle cx="17" cy="33" r="4" fill="#5b3524"/><path fill="#f4d35e" d="M12 38h10l2 12H10z"/></svg></div>
-          <div class="tile forward f3">जन्मदिन मुबारक</div>
-          <div class="tile forward f2" lang="en">Good Night</div>
-          <div class="tile forward f4">आज का सुविचार</div>
-          <div class="tile"><svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f8d9c0" d="M0 0h60v60H0z"/><circle cx="42" cy="22" r="7" fill="#e9634b"/><path fill="#2c7391" d="M0 30h60v16H0z"/><path fill="#e7c79b" d="M0 44q30-6 60 2v14H0z"/><path fill="#17384a" d="M12 33h18l-4 5H16z"/><path fill="#fff" d="M21 16v16h9z"/></svg></div>
-          <div class="tile"><svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9d8b0" d="M0 0h60v60H0z"/><path fill="#a9683c" d="M14 60q0-20 16-20t16 20z"/><circle cx="30" cy="28" r="13" fill="#c27f4c"/><path fill="#7d4826" d="M18 17q-8 4-5 17 7-3 8-14zM42 17q8 4 5 17-7-3-8-14z"/><circle cx="25" cy="27" r="1.8" fill="#222"/><circle cx="35" cy="27" r="1.8" fill="#222"/><ellipse cx="30" cy="33" rx="3" ry="2.2" fill="#222"/></svg></div>
-          <div class="tile forward f5" lang="en">Happy New Year</div>
-          <div class="tile forward f1">सुप्रभात</div>
-          <div class="tile forward f3" lang="en">Good Morning</div>
-          <div class="tile"><svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e9ddd0" d="M0 0h60v60H0z"/><path fill="#7a4a32" d="M0 42h60v18H0z"/><path fill="#c98048" d="M20 22h20l-3 24H23z"/><path fill="#fff" fill-opacity=".45" d="M20 22h20l-.6 5H20.6z"/><path fill="none" stroke="#9a8878" stroke-width="2" stroke-linecap="round" d="M26 16q-3-4 0-8M34 16q-3-4 0-8"/></svg></div>
-          <div class="tile forward f2">शुभ रात्रि</div>
+    <main id="main">
+<section class="story" aria-label="टाइडीमेंटो गैलरी कैसे साफ़ करता है">
+      <div class="stage">
+        <div class="scene" aria-hidden="true">
+          <div class="halo" id="halo"></div>
+          <div class="airy" id="airy"></div>
+          <div class="cam-box">
+          <div class="cam" id="cam">
+            <div class="shadow"></div>
+            <div class="depth d5"></div><div class="depth d4"></div><div class="depth d3"></div><div class="depth d2"></div><div class="depth d1"></div>
+            <div class="photo-slot">
+              <div class="photo" id="photo">
+                <svg viewBox="0 0 120 100" role="img">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdee" /><stop offset="0.7" stop-color="#ffe0a8" /><stop offset="1" stop-color="#ffc884" /></linearGradient>
+                    <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" /><stop offset="0.35" stop-color="#ffd25a" stop-opacity="0.85" /><stop offset="1" stop-color="#ffd25a" stop-opacity="0" /></radialGradient>
+                  </defs>
+                  <rect width="120" height="100" fill="url(#sky)" />
+                  <circle cx="78" cy="52" r="30" fill="url(#glow)" id="sunglow" />
+                  <circle cx="78" cy="52" r="10" fill="#ff9e2c" />
+                  <path d="M0 66 Q22 48 44 60 T88 56 T120 60 V100 H0z" fill="#7bb08a" />
+                  <path d="M0 76 Q30 60 58 72 T120 70 V100 H0z" fill="#4f8f6a" />
+                  <path d="M0 86 Q40 76 80 86 T120 84 V100 H0z" fill="#2f6d5a" />
+                  <path d="M18 92 q4-8 8 0M30 94 q3-6 6 0" fill="none" stroke="#1f5446" stroke-width="1.6" />
+                </svg>
+                <div class="fog" id="fog"></div>
+              </div>
+            </div>
+
+            <svg class="body" viewBox="0 0 400 340">
+              <defs>
+                <filter id="grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="3" seed="7" result="n" />
+                  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.21  0 0 0 0 0.08  0 0 0 1.6 -0.55" result="lines" />
+                  <feComposite in="lines" in2="SourceGraphic" operator="in" result="g" />
+                  <feBlend in="g" in2="SourceGraphic" mode="multiply" />
+                </filter>
+                <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0.2">
+                  <stop offset="0" stop-color="#b06a35" /><stop offset="0.45" stop-color="#cf8a4b" /><stop offset="1" stop-color="#a45f2d" />
+                </linearGradient>
+                <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.32" /><stop offset="0.25" stop-color="#fff" stop-opacity="0" /><stop offset="0.8" stop-color="#3a1a05" stop-opacity="0" /><stop offset="1" stop-color="#3a1a05" stop-opacity="0.35" />
+                </linearGradient>
+                <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3a1c" /><stop offset="1" stop-color="#3a1d0b" /></linearGradient>
+                <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a463c" /><stop offset="1" stop-color="#2c211c" /></linearGradient>
+                <radialGradient id="brass" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff3b8" /><stop offset="0.45" stop-color="#d9a634" /><stop offset="1" stop-color="#7a4f0c" /></radialGradient>
+                <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1d6" /><stop offset="1" stop-color="#e8d7ae" /></linearGradient>
+                <clipPath id="bodyClip"><rect x="22" y="62" width="356" height="210" rx="44" /></clipPath>
+                <filter id="soft"><feGaussianBlur stdDeviation="6" /></filter>
+              </defs>
+              <rect x="148" y="26" width="104" height="50" rx="13" fill="url(#top)" />
+              <rect x="156" y="31" width="88" height="6" rx="3" fill="#fff" opacity="0.18" />
+              <rect x="22" y="62" width="356" height="210" rx="44" fill="url(#wood)" filter="url(#grain)" />
+              <g clip-path="url(#bodyClip)">
+                <rect x="22" y="226" width="356" height="50" fill="url(#band)" />
+                <rect x="22" y="226" width="356" height="2" fill="#fff" opacity="0.15" />
+                <rect x="22" y="62" width="356" height="210" fill="url(#shade)" />
+                <circle cx="200" cy="168" r="112" fill="#3a1a05" opacity="0.35" filter="url(#soft)" />
+              </g>
+              <rect x="23.5" y="63.5" width="353" height="207" rx="42.5" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="2" />
+              <rect x="120" y="248" width="160" height="7" rx="3.5" fill="#160a03" />
+              <rect x="62" y="90" width="74" height="38" rx="10" fill="url(#cream)" />
+              <rect x="66" y="93" width="66" height="7" rx="3.5" fill="#fff" opacity="0.6" />
+              <circle cx="342" cy="102" r="18" fill="#5a3a10" />
+              <circle cx="342" cy="100" r="16" fill="url(#brass)" />
+              <ellipse cx="337" cy="94" rx="5" ry="3" fill="#fff" opacity="0.7" />
+            </svg>
+
+            <svg class="lens" viewBox="0 0 400 340">
+              <defs>
+                <radialGradient id="ring" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#fff2b0" /><stop offset="0.4" stop-color="#e0ad3c" /><stop offset="0.8" stop-color="#9a6516" /><stop offset="1" stop-color="#6a420a" /></radialGradient>
+                <linearGradient id="ring2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a0" /><stop offset="0.5" stop-color="#b98320" /><stop offset="1" stop-color="#6e450b" /></linearGradient>
+                <radialGradient id="glass" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#2f5a6e" /><stop offset="1" stop-color="#0c1f2a" /></radialGradient>
+                <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3e0" /><stop offset="1" stop-color="#0f6f93" /></linearGradient>
+                <clipPath id="glassClip"><circle cx="200" cy="166" r="76" /></clipPath>
+              </defs>
+              <circle cx="200" cy="166" r="106" fill="#6a420a" />
+              <circle cx="200" cy="165" r="104" fill="url(#ring)" />
+              <circle cx="200" cy="166" r="95" fill="url(#ring2)" />
+              <circle cx="200" cy="166" r="86" fill="#17252e" />
+              <circle cx="200" cy="166" r="76" fill="url(#glass)" />
+              <g clip-path="url(#glassClip)">
+                <g id="inside" transform="translate(200 166)">
+                  <g id="tumble"></g>
+                  <g id="slosh">
+                    <path id="waterPath" fill="url(#water)" d="M-90 20 H90 V100 H-90z" />
+                    <path id="surface" fill="none" stroke="#bff1ff" stroke-width="2" stroke-opacity="0.7" d="M-90 20 H90" />
+                    <g id="foam" fill="#fff"></g>
+                  </g>
+                  <g id="swirl" fill="none" stroke="#e8fbff" stroke-linecap="round" stroke-opacity="0.28" stroke-width="3">
+                    <path d="M0 0 m-58 0 a58 58 0 0 1 58 -58" />
+                    <path d="M0 0 m58 0 a58 58 0 0 1 -58 58" />
+                    <path d="M0 0 m-36 14 a38 38 0 0 1 30 -48" stroke-width="2" />
+                    <path d="M0 0 m36 -14 a38 38 0 0 1 -30 48" stroke-width="2" />
+                  </g>
+                  <g id="bubbles" fill="none" stroke="#e8fbff" stroke-width="1.6"></g>
+                </g>
+              </g>
+              <circle cx="200" cy="166" r="76" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="5" />
+            </svg>
+            <svg class="glare" viewBox="0 0 400 340">
+              <path d="M150 128 A62 62 0 0 1 232 104" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="236" cy="206" rx="9" ry="5" fill="#fff" opacity="0.25" transform="rotate(-30 236 206)" />
+            </svg>
           </div>
-          <figcaption>यह सिर्फ़ समझाने के लिए है: फ़ॉरवर्ड हट जाते हैं, आपकी अपनी फ़ोटो रहती हैं।</figcaption>
-        </figure>
-      </section>
+            <div class="flash" id="flash"></div>
+          </div>
+          <div class="flyers" id="flyers"></div>
+          <div class="whiteout" id="whiteout"></div>
+        </div>
+        <div class="caps">
+          <div class="cap" data-in="0" data-out="0.1">
+            <h1>फ़ॉरवर्ड साफ़, यादें पास।</h1>
+            <p>स्क्रॉल करें, और देखें कि टाइडीमेंटो आपकी गैलरी कैसे धोकर साफ़ करता है।</p>
+            <div class="keep">
+              <p class="status">ऐप अभी बन रहा है, एंड्रॉइड और आईफ़ोन दोनों के लिए। अभी इसे डाउनलोड नहीं किया जा सकता।</p>
+            </div>
+          </div>
+          <div class="cap" data-in="0.13" data-out="0.3"><h2>हर सुबह, आपकी गैलरी।</h2><p>सुप्रभात के कार्ड, त्योहार की शुभकामनाएँ और एक ही कार्ड दस बार, आपकी प्यारी फ़ोटो के बीच।</p></div>
+          <div class="cap" data-in="0.33" data-out="0.56"><h2>टाइडीमेंटो उन्हें धो डालता है।</h2><p>यह आपकी गैलरी आपके फ़ोन पर ही देखता है, और आपकी फ़ोटो कभी हमारे पास नहीं भेजी जातीं।</p></div>
+          <div class="cap" data-in="0.59" data-out="0.76"><h2>क्या हटेगा, यह आप तय करते हैं।</h2><p>आपके कहे बिना कुछ नहीं हटता। फ़ोन का अपना बिन उन्हें 30 दिन तक रखता है।</p></div>
+          <div class="cap" data-in="0.79" data-out="1"><h2>और निकलती हैं वो फ़ोटो जो आप रखते हैं।</h2><p>कैमरे की फ़ोटो, लोगों की असली फ़ोटो, दस्तावेज़ और बिल बचे रहते हैं, सहेजने और याद रखने के लिए।</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+<p class="lead intro">हर उस देसी फ़ैमिली ग्रुप के लिए, जिसका दिन “सुप्रभात” से शुरू होता है। टाइडीमेंटो आपकी गैलरी में भरे सुप्रभात के कार्ड, त्योहार की शुभकामनाएँ और एक जैसी कॉपी ढूँढता है, बताता है कि हर तस्वीर क्यों चुनी, और आपके कहने पर ही उन्हें बिन में डालता है।</p>
       <h2>भारतीय परिवारों के लिए, वे दुनिया में कहीं भी हों</h2>
       <p>नानी का सुप्रभात, न्यू जर्सी वाले चाचा की दिवाली की शुभकामनाएँ, पुराने ऑफ़िस ग्रुप से ईद मुबारक। प्यार अपनी जगह है, पर गैलरी भी तो भर जाती है। टाइडीमेंटो इसी के लिए बना है।</p>
       <p>यह वेबसाइट हिन्दी और अंग्रेज़ी में है, ऐप मराठी में भी है, और ऐप बड़े अक्षरों के साथ भी ठीक चले, इसका ध्यान रखा जा रहा है। <a href="how-it-works.html">एक-एक क़दम देखें</a></p>
@@ -88,6 +194,7 @@
           <p>सुप्रभात वाली तस्वीरें, एक जैसी कॉपी और “आप देख लीजिए” वाली तस्वीरें हटाना मुफ़्त है। त्योहार, जन्मदिन, सुविचार और भक्ति वाली तस्वीरों, वीडियो और साल के हिसाब से पुराने स्क्रीनशॉट के लिए बस एक बार पैसे देने होते हैं। <a href="questions.html#price">देखें, क्या मुफ़्त है</a></p>
         </div>
       </div>
+    </div>
     </main>
     <footer>
       <div class="wrap">
@@ -108,5 +215,7 @@
         <p class="note">© 2026 नितिन विजय पंडित। इस वेबसाइट पर न कुकी हैं, न ट्रैकर।</p>
       </div>
     </footer>
+    <script src="../move/story.js?v=1" defer></script>
+    <script src="../move/washes.js?v=1" defer></script>
   </body>
 </html>
