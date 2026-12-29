@@ -70,7 +70,8 @@
     var wide = w > h * 1.25;
     var pw = wide ? Math.min(w * 0.3, h * 0.84 * 380 / 800, 360) : Math.min(w * 0.6, h * 0.56 * 380 / 800, 330);
     phone.style.setProperty("--pw", pw + "px");
-    scale = (pw * 0.948) / 360;
+    // The screen's own width, after the phone's frame, sets the scale of the app inside it.
+    scale = (phone.querySelector(".screen").clientWidth || pw * 0.948) / 360;
     ui.style.setProperty("--s", scale.toFixed(4));
     last = {};
   }

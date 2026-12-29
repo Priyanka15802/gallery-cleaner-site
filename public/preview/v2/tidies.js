@@ -240,7 +240,7 @@
     });
     // Photos end in a loose row at the front of the table.
     photos.forEach(function (p, j) {
-      p.tx = W * (0.1 + (j % 5) * 0.2) + (j > 4 ? W * 0.05 : 0);
+      p.tx = W * (0.13 + (j % 5) * 0.18) + (j > 4 ? W * 0.04 : 0);
       p.ty = H * (TABLE_Y + 0.075 + (j > 4 ? 0.09 : 0));
       p.trot = Math.sin(j * 3.3) * 0.22;
     });
@@ -332,7 +332,7 @@
         psq = 0.55 + 0.45 * Math.abs(Math.cos(ph.flips * Math.PI * kk));
       } else { px = ph.lx; py = ph.ly; pr = ph.rot; psq = 0.55; }
       px = lerp(px, ph.tx, pu); py = lerp(py, ph.ty, pu); pr = lerp(pr, ph.trot, pu); psq = lerp(psq, 0.8, pu);
-      var sc = 1 + pu * 0.35;
+      var sc = 1 + pu * 0.12;
       drawCard(photoSprites[ph.idx], px, py, cw * 1.5 * sc, cw * 1.3 * sc, pr, psq);
     }
     for (i = 0; i < flying.length; i++) { var f = flying[i]; drawCard(sprites[f.c.idx], f.x, f.y, cw, ch, f.rot, f.sq); }

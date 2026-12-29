@@ -66,7 +66,7 @@
       .stage { background: radial-gradient(130% 75% at 50% 62%, #ffd96e 0%, #ffc23a 45%, #f2a21c 100%); color: #3a1d00; }
       .halo { position: absolute; left: 50%; top: 62%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 250, 220, 0.75), rgba(255, 250, 220, 0)); opacity: 0; pointer-events: none; }
       .cam-box { top: 63%; width: min(74vw, 360px, 40svh); }
-      .card { width: min(17vw, 78px); font-size: min(2.9vw, 13px); border-radius: 11px; }
+      .card { width: min(14vw, 64px); height: min(14vw, 64px); aspect-ratio: auto; padding: 8% 6% 9%; font-size: min(2.3vw, 10.5px); border-radius: 10px; overflow: hidden; }
       .flash { position: absolute; left: 50%; top: 48.8%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0.6); border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.9); opacity: 0; pointer-events: none; }
       @media (min-aspect-ratio: 5/4) {
         .cam-box, .halo { left: 66%; top: 52%; }
@@ -213,7 +213,7 @@
       </ul>
       <p class="small">A draft for choosing. Everything is drawn by the page’s own code, and nothing comes from another server.</p>
     </section>
-    <script src="story.js?v=1" defer></script>
-    <script src="washes.js?v=1" defer></script>
+    <script src="story.js?v=2" defer></script>
+    <script src="washes.js?v=2" defer></script>
   </body>
 </html>

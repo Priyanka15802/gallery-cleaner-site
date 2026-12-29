@@ -69,15 +69,16 @@
     function words(sp) {
       for (var c = 0; c < chapters.length; c++) {
         var ch = chapters[c];
-        var visible = sp > ch.a - F && sp < ch.b + F;
+        var visible = sp > ch.a - F * 0.5 && sp < ch.b + F * 0.45;
         if (!visible && ch.shown === false) continue;
         ch.shown = visible;
         ch.cap.style.opacity = visible ? "1" : "0";
-        var out = smooth(seg(sp, ch.b, ch.b + F));
+        // The old words leave quickly; the new ones only start once the old are half gone.
+        var out = smooth(seg(sp, ch.b - F * 0.2, ch.b + F * 0.45));
         var n = ch.words.length;
         for (var i = 0; i < n; i++) {
           var k = n > 1 ? i / (n - 1) : 0;
-          var inn = ease(seg(sp, ch.a - F + k * F * 0.6, ch.a - F * 0.35 + k * F * 0.6));
+          var inn = ease(seg(sp, ch.a - F * 0.5 + k * F * 0.5, ch.a + k * F * 0.5));
           var css = visible ? ((1 - inn) * 0.55 - out * 0.45).toFixed(3) + "|" + (inn * (1 - out)).toFixed(3) : "x";
           if (ch.last[i] === css) continue;
           ch.last[i] = css;

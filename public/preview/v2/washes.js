@@ -86,7 +86,7 @@
 
     // The forwards: they gather into a ring, then are drawn into the lens one by one.
     var inside = 0, intake = 0;
-    var rx0 = Math.min(W * 0.44, cw * 0.82), ry0 = chh * 0.68;
+    var rx0 = Math.min(W * 0.46, cw * 0.9), ry0 = chh * 0.9;
     var R = Math.max(W, H) * 0.8;
     var size = cards[0].el.offsetWidth || 70;
     var turn = tsec * 0.12 + p * 2.4;
