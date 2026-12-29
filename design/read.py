@@ -42,7 +42,7 @@ PARTS = [
     ("Looking at the pictures and choosing", ["review", "image", "why", "reason", "guard", "swipe"], ["review", "large_view", "review_copies", "swipe"]),
     ("Moving pictures to the bin", ["confirm", "cancel", "moveCancelled", "someFailed", "done", "kept", "rating", "share"], ["confirm", "done", "done_kept", "share_card"]),
     ("The bin", ["bin", "backToShelves", "tryAgain"], ["bin"]),
-    ("Where the space is, old screenshots, videos", ["space", "screenshots", "video"], ["space", "screenshots", "videos"]),
+    ("Where the space is, old screenshots, posters, videos", ["space", "screenshots", "posters", "video"], ["space", "screenshots", "posters", "videos"]),
     ("The year in forwards", ["year"], ["year", "year_card"]),
     ("Pro, which costs money once", ["pro"], ["pro"]),
     ("Settings, reminders and privacy", ["settings", "reminder", "privacy", "erase"], ["settings"]),

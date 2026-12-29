@@ -311,5 +311,13 @@
 "newSince": 310,
 "shelfNews": 311,
 "confirmShared": 312,
-"reviewUnreadCards": 313
+"reviewUnreadCards": 313,
+"scanListed": 314,
+"whyPoster": 315,
+"videosGreetings": 316,
+"videosGreetingsFound": 317,
+"videosGreetingsNote": 318,
+"postersTitle": 319,
+"postersFound": 320,
+"postersNote": 321
 }
