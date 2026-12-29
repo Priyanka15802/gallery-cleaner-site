@@ -1,0 +1,68 @@
+/* C41 drafts, second round: one pinned stage per page, and the words live inside it.
+   Drawn by our own code only. */
+@font-face {
+  font-family: "Anek Latin";
+  src: url("../../fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193;
+}
+@font-face { font-family: "Stand-in"; src: local("Roboto"), local("Roboto Regular"); font-weight: 400; size-adjust: 94%; }
+@font-face { font-family: "Stand-in"; src: local("Roboto Bold"); font-weight: 700; size-adjust: 97.6%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: #10262e; background: #f4f8f9; font: 400 1.125rem/1.5 "Anek Latin", "Stand-in", system-ui, sans-serif; overflow-x: hidden; }
+a { color: #0b5570; text-underline-offset: 0.2em; }
+
+.draft-bar {
+  position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: center; justify-content: space-between;
+  padding: 0.5rem 1rem; font-size: 0.85rem; background: #10262e; color: #e8f1f4;
+}
+.draft-bar .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; text-decoration: none; }
+.draft-bar .brand img { border-radius: 7px; }
+
+/* The story: a tall section, and inside it one stage that stays on the screen. */
+.story { position: relative; height: 760vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+
+/* The words: one place on the stage, one chapter at a time. */
+.caps { position: absolute; z-index: 6; left: 0; right: 0; top: 0; padding: max(5.5vh, 1.6rem) 1.4rem 0; pointer-events: none; }
+.cap { position: absolute; left: 1.4rem; right: 1.4rem; top: max(5.5vh, 1.6rem); max-width: 30rem; }
+.cap .eyebrow { margin: 0 0 0.35rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.cap h1, .cap h2 { margin: 0; font-weight: 750; letter-spacing: -0.015em; line-height: 1.02; }
+.cap h1 { font-size: clamp(2.3rem, 10.5vw, 4.4rem); }
+.cap h2 { font-size: clamp(1.9rem, 8.4vw, 3.3rem); }
+.cap p { margin: 0.6rem 0 0; font-size: clamp(1rem, 4.1vw, 1.2rem); line-height: 1.45; max-width: 26rem; opacity: 0.85; }
+.cap .w { display: inline-block; will-change: transform, opacity; }
+
+/* The thin line that shows how far the story has come. */
+.rail { position: absolute; z-index: 7; right: 0.9rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.55rem; }
+.rail i { display: block; width: 6px; height: 6px; border-radius: 3px; background: currentColor; opacity: 0.25; transition: height 0.35s, opacity 0.35s; }
+.rail i.on { height: 22px; opacity: 0.85; }
+
+.after { position: relative; z-index: 2; max-width: 38rem; margin: 0 auto; padding: 2.5rem 1.25rem 2.5rem; }
+.after h2 { font-size: 1.5rem; line-height: 1.15; margin: 0 0 0.7rem; }
+.drafts { display: flex; flex-wrap: wrap; gap: 0.55rem; padding: 0; margin: 0 0 1rem; list-style: none; }
+.drafts a { display: inline-block; padding: 0.5rem 0.85rem; border-radius: 999px; background: #d5f1f9; color: #083f54; font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+.drafts a[aria-current] { background: #0b5570; color: #fff; }
+.small { font-size: 0.88rem; color: #48606a; }
+
+/* Wide screens: words on the left, the scene on the right. */
+@media (min-aspect-ratio: 5/4) {
+  .caps, .cap { top: 50% !important; }
+  .cap { left: 6vw; right: auto; width: 34vw; transform: translateY(-50%); }
+}
+
+/* Without JavaScript, or with animations switched off, everything stands still:
+   the stage is a picture of the end, and every chapter's words follow it in order. */
+html:not(.move) .story { height: auto; }
+html:not(.move) .stage { position: relative; height: auto; min-height: 0; overflow: visible; }
+html:not(.move) .scene { position: relative; height: 72vh; height: 72svh; }
+html:not(.move) .caps { position: relative; padding: 1.4rem 1.4rem 0.5rem; }
+html:not(.move) .cap { position: relative; left: auto; right: auto; top: auto !important; transform: none; width: auto; margin: 0 0 1.4rem; }
+html:not(.move) .rail { display: none; }
+.quiet-note { display: none; }
+html:not(.move) .quiet-note { display: block; }
+html.move .cap { opacity: 0; }
