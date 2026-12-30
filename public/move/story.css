@@ -113,6 +113,8 @@ html.move .airy { display: block; }
   .cam-box { width: min(30vw, 420px, 50vh); }
 }
 html:not(.move) .cam-box { top: 42%; }
+/* Unseen when nothing moves, but it made the page wider than the phone. */
+html:not(.move) .halo { display: none; }
 
 /* Below the story, the page goes on as before. */
 .intro { font-size: 1.3rem; color: var(--text-muted); max-width: 40rem; margin-top: 2.5rem; }
@@ -139,3 +141,10 @@ html:not(.move) .cam-box { top: 42%; }
   .stage .status { font-size: 0.86rem; padding: 0.45rem 0.7rem; margin-top: 0.6rem; }
 }
 html:not(.move) .cap .hint { display: none; }
+/* The promise that matters most, right under the first words: photos, cloud, sign-up.
+   The lock is drawn here, because the page takes the words apart to let them move. */
+.cap .safe { position: relative; padding-left: 1.55em; font-weight: 700; opacity: 1; }
+.cap .safe.more { margin-top: 0; }
+.cap .safe::before { content: ""; position: absolute; left: 0; top: 0.12em; width: 1.1em; height: 1.1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%233a1d00' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='4.5' y='10' width='15' height='11' rx='3' fill='%233a1d00'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cap .safe.more::before { display: none; }
+@media (min-aspect-ratio: 5/4) and (max-height: 540px) { .cap .hint { display: none; } }
