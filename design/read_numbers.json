@@ -338,5 +338,20 @@
 "proAll": 337,
 "proAllShelves": 338,
 "proLater": 339,
-"proFree": 340
+"proFree": 340,
+"whyAlike": 341,
+"whyBlurred": 342,
+"whyNews": 343,
+"newsTitle": 344,
+"newsNote": 345,
+"fromChats": 346,
+"ownTitle": 347,
+"ownLooking": 348,
+"ownLookingFar": 349,
+"alikeTitle": 350,
+"alikeNote": 351,
+"alikeKeep": 352,
+"alikeTickOthers": 353,
+"blurredTitle": 354,
+"blurredNote": 355
 }
