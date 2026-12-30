@@ -324,5 +324,19 @@
 "reviewPerhapsPerson": 323,
 "reviewOthers": 324,
 "notSureTickNote": 325,
-"notSureTickSoFar": 326
+"notSureTickSoFar": 326,
+"moveSome": 327,
+"moveAllFor": 328,
+"moveAllPro": 329,
+"confirmRest": 330,
+"doneProAll": 331,
+"doneMore": 332,
+"allTitle": 333,
+"allNote": 334,
+"allMove": 335,
+"allSee": 336,
+"proAll": 337,
+"proAllShelves": 338,
+"proLater": 339,
+"proFree": 340
 }
