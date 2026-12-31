@@ -4,18 +4,19 @@ https://tidymento.app/press.html
 You may use these files in articles, posts and videos about Tidymento.
 
 icon.png            The icon, 1024 by 1024.
-android-english     Six pictures of the Android app, 1080 by 1920.
-android-hindi       The same six, with the app in Hindi.
-iphone-english      Six pictures of the iPhone app, 1320 by 2868.
-iphone-hindi        The same six, with the app in Hindi.
+android-english     Seven pictures of the Android app, 1080 by 1920.
+android-hindi       The same seven, with the app in Hindi.
+iphone-english      Seven pictures of the iPhone app, 1320 by 2868.
+iphone-hindi        The same seven, with the app in Hindi.
 
 What each picture shows:
 1_shelves    The list of shelves, each with its number of images and their size.
 2_review     The good morning shelf. Some images are ticked.
-3_why        One good morning card, large, and the reasons why it is there.
-4_safe       The images the app has set aside: photos, bills, tickets, documents.
-5_confirm    The question before images go to the bin.
-6_private    The page that says why the app has to see the photos.
+3_alike      Photos of one moment side by side, the sharpest first.
+4_why        One good morning card, large, and the reasons why it is there.
+5_safe       The images the app has set aside: photos, bills, tickets, documents.
+6_confirm    The question before images go to the bin.
+7_private    The page that says why the app has to see the photos.
 
 These are the app's own screens, filled with made-up cards and drawings.
 The numbers on them, such as "535 images", are made up too. They are not

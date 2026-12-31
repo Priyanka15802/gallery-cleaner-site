@@ -13,7 +13,7 @@ mkdir -p "$out"
 
 for lang in en hi; do
   [ "$lang" = en ] && name=english || name=hindi
-  for picture in 1_shelves 3_why 5_confirm; do
+  for picture in 1_shelves 4_why 6_confirm; do
     convert "$app/store/ready/google_play/$name/$picture.png" -resize 540x -strip -quality 86 \
       "$out/${picture#*_}-$lang.jpg"
   done
@@ -26,8 +26,8 @@ mkdir -p "$pack"
 cp "$app/brand/icons/icon_1024.png" "$pack/icon.png"
 for name in english hindi; do
   mkdir -p "$pack/android-$name" "$pack/iphone-$name"
-  cp "$app/store/ready/google_play/$name/"[1-6]_*.png "$pack/android-$name/"
-  cp "$app/store/ready/app_store/$name/iphone_large/"[1-6]_*.png "$pack/iphone-$name/"
+  cp "$app/store/ready/google_play/$name/"[1-7]_*.png "$pack/android-$name/"
+  cp "$app/store/ready/app_store/$name/iphone_large/"[1-7]_*.png "$pack/iphone-$name/"
 done
 cp design/press-read-me.txt "$pack/read-me.txt"
 rm -f "$out/tidymento-press.zip"
