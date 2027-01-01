@@ -84,8 +84,8 @@ def table(lang, store):
             "Tidymento sorts the forwards in your gallery, such as good morning cards and festival wishes, and shows why it picked each one.",
             "टाइडीमेंटो गैलरी में आए फ़ॉरवर्ड, जैसे सुप्रभात के कार्ड और त्योहार की शुभकामनाएँ, अलग-अलग रखता है और बताता है कि हर तस्वीर क्यों चुनी गई।"),
         "deleted-photo": (
-            "Tidymento clears forwards from your gallery, moves nothing without your tap and always uses the phone’s own bin. It cannot bring back a photo that is gone for good.",
-            "टाइडीमेंटो गैलरी से फ़ॉरवर्ड हटाता है, आपके छुए बिना कुछ नहीं हटाता और हमेशा फ़ोन का अपना बिन इस्तेमाल करता है। जो फ़ोटो हमेशा के लिए मिट चुकी है, उसे यह वापस नहीं ला सकता।"),
+            "Tidymento clears forwards from your gallery, moves nothing without your tap and puts images in a bin first. It cannot bring back a photo that is gone for good. On Android, moved images are in the app’s Bin. Your gallery’s own bin may not show them, so bring back what you want before you remove the app. On iPhone, they are in Recently Deleted in Photos.",
+            "टाइडीमेंटो गैलरी से फ़ॉरवर्ड हटाता है, आपके छुए बिना कुछ नहीं हटाता और तस्वीरें पहले बिन में डालता है। जो फ़ोटो हमेशा के लिए मिट चुकी है, उसे यह वापस नहीं ला सकता। एंड्रॉइड पर बिन में डाली गई तस्वीरें ऐप के बिन में मिलेंगी। हो सकता है कि आपकी गैलरी के अपने बिन में वे न दिखें, इसलिए ऐप हटाने से पहले ज़रूरी तस्वीरें वापस ले आएँ। आईफ़ोन पर वे तस्वीर (Photos) ऐप में ‘हाल ही में डिलीट किए गए’ (Recently Deleted) में मिलेंगी।"),
         "parents-phone": (
             "Tidymento is in Hindi and English, with large text. It finds forwards, and lets your parents decide before anything moves.",
             "टाइडीमेंटो हिन्दी और अंग्रेज़ी में है, बड़े अक्षरों के साथ। यह फ़ॉरवर्ड ढूँढता है, और कुछ भी बिन में डालने से पहले फ़ैसला आपके माँ-पापा पर छोड़ता है।"),
