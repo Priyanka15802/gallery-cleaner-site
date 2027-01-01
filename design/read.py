@@ -40,7 +40,7 @@ PARTS = [
     ("While it looks through the photos", ["shelvesTitle", "scan", "behind", "first", "notice"], ["scan_start", "scan", "scan_notice", "scan_warm"]),
     ("The shelves", ["newSince", "shelf", "nothing", "calm", "devotionalNote", "notSureNote", "protectedNote", "copiesNote", "festival"], ["shelves", "nothing_found"]),
     ("Looking at the pictures and choosing", ["review", "notSureTick", "image", "why", "reason", "guard", "swipe"], ["review", "review_not_sure_groups", "large_view", "review_copies", "swipe"]),
-    ("Moving pictures to the bin", ["confirm", "cancel", "move", "all", "someFailed", "done", "kept", "rating", "share"], ["confirm", "done", "review_eleven", "everything", "done_kept", "share_card"]),
+    ("Moving pictures to the bin", ["confirm", "cancel", "move", "all", "someFailed", "done", "kept", "rating", "share", "more"], ["confirm", "done", "done_more", "review_eleven", "everything", "done_kept", "share_card"]),
     ("The bin", ["bin", "backToShelves", "tryAgain"], ["bin"]),
     ("Where the space is, old screenshots, posters, news, videos", ["space", "screenshots", "posters", "news", "video"], ["space", "screenshots", "posters", "news", "videos"]),
     ("Their own photos: those that look alike, and blurred ones", ["fromChats", "own", "alike", "blurred"], ["year_line", "alike_ticked", "blurred"]),
